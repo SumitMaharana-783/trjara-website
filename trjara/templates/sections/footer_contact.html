@@ -1,0 +1,60 @@
+{% load static %}
+
+<!-- Section-specific CSS -->
+{% block extra_css %}
+
+<link href="{% static 'css/sections/footer_contact.css' %}" rel="stylesheet" />
+
+{% endblock %}
+
+
+<!-- Above Footer Contact Us Section -->
+<section class="hero-banner text-white my-4">
+  <div class="container-fluid">
+    <div class="row g-0 rounded-4 overflow-hidden banner-wrapper"
+      style="background: url('{% static 'images/pages/contact/raul-gonzalez-escobar-ZpIskW1Tuvc-unsplash.jpg' %}') no-repeat center center / cover;">
+      <div class="col-md-6 p-5 d-flex align-items-center banner-left text-center text-md-start">
+        <h2 class="fw-bold display-5 display-md-6" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="100"
+          data-aos-easing="ease-in-out">We Would Love to<br>Hear from You</h2>
+      </div>
+
+      <div class="col-md-6 p-4 d-flex flex-column justify-content-center banner-right text-center text-md-start">
+        <p class="mb-3" data-aos="fade-left" data-aos-duration="1400" data-aos-delay="100"
+          data-aos-easing="ease-in-out">
+          Have questions, feedback, or need assistance? Whether you’re a shopper, a store partner, or a
+          delivery hero, our team is just a message away. Reach out to us anytime — we’re committed to making
+          your Trjara experience smooth, secure, and satisfying.
+        </p>
+
+        <div class="d-flex gap-3 mt-2 justify-content-center justify-content-md-start">
+          <!-- Email Icon -->
+          <a href="mailto:adityatrjara@gmail.com" class="text-dark text-decoration-none" data-aos="fade-left"
+            data-aos-duration="1400" data-aos-delay="100" data-aos-easing="ease-in-out">
+            <div class="bg-white rounded-circle p-2 d-flex align-items-center justify-content-center"
+              style="width: 40px; height: 40px;">
+              <i class="bi bi-envelope-fill fs-5"></i>
+            </div>
+          </a>
+
+          <!-- Phone Icon -->
+          <a href="tel:+919661511696" class="text-dark text-decoration-none" data-aos="fade-left"
+            data-aos-duration="1400" data-aos-delay="100" data-aos-easing="ease-in-out">
+            <div class="bg-white rounded-circle p-2 d-flex align-items-center justify-content-center"
+              style="width: 40px; height: 40px;">
+              <i class="bi bi-telephone-fill fs-5"></i>
+            </div>
+          </a>
+
+          <!-- Instagram Icon -->
+          <a href="https://www.instagram.com/trjaraindia/" target="_blank" class="text-dark text-decoration-none"
+            data-aos="fade-left" data-aos-duration="1400" data-aos-delay="100" data-aos-easing="ease-in-out">
+            <div class="bg-white rounded-circle p-2 d-flex align-items-center justify-content-center"
+              style="width: 40px; height: 40px;">
+              <i class="bi bi-instagram fs-5"></i>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

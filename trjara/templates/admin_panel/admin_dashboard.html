@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrJaRa || Admin Panel Dashboard</title>
+    {% load static %}
+    <link rel="icon" type="image/png" href="{% static 'images/main/favicon.png' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Minimal custom CSS - using Bootstrap classes where possible */
+        body {
+            overflow-x: hidden;
+            background-color: #f8f9fa;
+        }
+
+        .sidebar {
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 250px;
+            z-index: 1030;
+            transition: all 0.3s;
+            overflow-y: auto;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            transition: all 0.3s;
+        }
+
+        /* Mobile sidebar */
+        @media (max-width: 991.98px) {
+            .sidebar {
+                margin-left: -250px;
+            }
+
+            .sidebar.show {
+                margin-left: 0;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .overlay {
+                display: none;
+                position: fixed;
+                width: 100vw;
+                height: 100vh;
+                background: rgba(0, 0, 0, 0.4);
+                z-index: 1029;
+                opacity: 0;
+                transition: all 0.5s ease-in-out;
+            }
+
+            .overlay.show {
+                display: block;
+                opacity: 1;
+            }
+        }
+
+        /* Icon colors */
+        .icon-circle {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        /* Sidebar active link */
+        .nav-link.active {
+            background-color: rgba(0, 0, 0, 0.05);
+            border-left: 4px solid white;
+        }
+
+        /* Animate counter numbers */
+        .counter-number {
+            font-weight: bold;
+            font-size: 1.8rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Overlay for mobile sidebar -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Sidebar -->
+    <nav id="sidebar" class="sidebar bg-secondary shadow-sm">
+
+        <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
+            <a href="/">
+                <img src="{% static 'images/main/logo.png' %}" alt="Logo" style="height: 20px;"></a>
+            <!-- Replace with actual image path -->
+            <button id="sidebarCloseBtn" class="btn btn-sm btn-light d-lg-none">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+
+        <div class="p-2">
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link active py-3" href="#" data-page="dashboard">
+                        <i class="fas fa-home me-2 text-light"></i>
+                        <span class="text-light">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link py-3" href="#" data-page="users">
+                        <i class="fas fa-users me-2 text-light"></i>
+                        <span class="text-light">Users</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link py-3" href="#" data-page="shopusers">
+                        <i class="fas fa-store me-2 text-light"></i>
+                        <span class="text-light">Shop Users</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link py-3" href="#" data-page="delivery">
+                        <i class="fas fa-truck me-2 text-light"></i>
+                        <span class="text-light">
+                            Delivery Partners
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link py-3" href="#" data-page="seller-survey">
+                        <i class="fas fa-poll me-2 text-light"></i>
+                        <span class="text-light">
+                            Seller Survey
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link py-3" href="#" data-page="buyer-survey">
+                        <i class="fas fa-clipboard-list me-2 text-light"></i>
+                        <span class="text-light">
+                            Buyer Survey
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link py-3" href="#" data-page="contact">
+                        <i class="fas fa-address-book me-2 text-light"></i>
+                        <span class="text-light">Contact Inquiries</span>
+                    </a>
+                </li>
+                <!-- <li class="nav-item">
+                    <a class="nav-link py-3" href="#" data-page="settings">
+                        <i class="fas fa-cog me-2 text-light"></i>
+                        <span class="text-light">Settings</span>
+                    </a>
+                </li> -->
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <!-- Top Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+            <div class="container-fluid">
+                <button id="sidebarToggle" class="btn btn-light">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div class="ms-auto d-flex align-items-center">
+                    <div class="dropdown">
+                        <button class="btn btn-outline-secondary dropdown-toggle" type="button"
+                            data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle"></i> {{ request.user.username }}
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" data-bs-toggle="modal"
+                                    data-bs-target="#profileModal"><i class="fas fa-user me-2"></i> Profile</a></li>
+                            <li><a class="dropdown-item" href="#" data-bs-toggle="modal"
+                                    data-bs-target="#changePasswordModal"><i class="fas fa-cog me-2"></i> Settings</a>
+                            </li>
+                            <li><a class="dropdown-item" href="/"><i class="fas fa-globe me-2"></i>Visit Website</a>
+                            </li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="{% url 'admin_logout' %}"><i
+                                        class="fas fa-sign-out-alt me-2"></i> Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Profile Modal -->
+        <div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <form id="profileForm" class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="profileModalLabel">Your Profile</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        {% csrf_token %}
+                        <div id="profileError" class="alert alert-danger d-none" role="alert"></div>
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Username</label>
+                            <input type="text" class="form-control" id="username" value="{{ request.user.username }}"
+                                readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label for="firstName" class="form-label">First Name</label>
+                            <input type="text" class="form-control" id="firstName"
+                                value="{{ request.user.first_name }}">
+                        </div>
+                        <div class="mb-3">
+                            <label for="lastName" class="form-label">Last Name</label>
+                            <input type="text" class="form-control" id="lastName" value="{{ request.user.last_name }}">
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" value="{{ request.user.email }}">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary">Update</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Change Password Modal -->
+        <div class="modal fade" id="changePasswordModal" tabindex="-1" aria-labelledby="changePasswordModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <form id="passwordForm" class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="changePasswordModalLabel">Change Password</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        {% csrf_token %}
+                        <div id="passwordError" class="alert alert-danger d-none" role="alert"></div>
+                        <div class="mb-3">
+                            <label for="newPassword" class="form-label">New Password</label>
+                            <input type="password" class="form-control" id="newPassword" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label">Confirm Password</label>
+                            <input type="password" class="form-control" id="confirmPassword" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-warning">Update Password</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+
+        <!-- Page Content -->
+        <div class="container-fluid p-3 p-md-4">
+            <!-- Dashboard Page -->
+            <div id="dashboard-page" class="page-content">
+
+                <!-- Stats Cards - 4 boxes -->
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-md-6 col-lg-3">
+                        <div class="bg-white p-3 p-md-4 rounded shadow-sm h-100">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="icon-circle bg-primary bg-opacity-10 me-3">
+                                    <i class="fas fa-users text-primary fs-4"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0 text-muted">Total Inquiries</h6>
+                                </div>
+                            </div>
+                            <h3 class="counter-number" id="totalInquiries"></h3>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-6 col-lg-3">
+                        <div class="bg-white p-3 p-md-4 rounded shadow-sm h-100">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="icon-circle bg-success bg-opacity-10 me-3">
+                                    <i class="fas fa-user-friends text-success fs-4"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0 text-muted">Total Users</h6>
+                                </div>
+                            </div>
+                            <h3 class="counter-number" id="totalUsers"></h3>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-6 col-lg-3">
+                        <div class="bg-white p-3 p-md-4 rounded shadow-sm h-100">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="icon-circle bg-info bg-opacity-10 me-3">
+                                    <i class="fas fa-store text-info fs-4"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0 text-muted">Shop Owners</h6>
+                                </div>
+                            </div>
+                            <h3 class="counter-number" id="totalShops"></h3>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-6 col-lg-3">
+                        <div class="bg-white p-3 p-md-4 rounded shadow-sm h-100">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="icon-circle bg-warning bg-opacity-10 me-3">
+                                    <i class="fas fa-truck text-warning fs-4"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0 text-muted">Delivery Partners</h6>
+                                </div>
+                            </div>
+                            <h3 class="counter-number" id="totalDelivery"></h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <!-- Sellers Survey Graph -->
+                    <div class="col-md-6">
+                        <div class="bg-white p-3 p-md-4 rounded shadow-sm h-100" style="min-height: 400px;">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="icon-circle bg-primary bg-opacity-10 me-3">
+                                        <i class="fas fa-chart-line text-primary fs-4"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0 text-muted">Sellers Survey (Last 15 Days)</h6>
+                                    </div>
+                                </div>
+                                <a href="#" class="text-primary" data-page="seller-survey">
+                                    <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                            <div style="height: 250px;">
+                                <canvas id="surveyLineChart" style="height: 100%; width: 100%;"></canvas>
+                            </div>
+                            <div class="mt-3 d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Total: <span id="surveyTotalCount">0</span></h5>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Buyers Survey Graph -->
+                    <div class="col-md-6">
+                        <div class="bg-white p-3 p-md-4 rounded shadow-sm h-100" style="min-height: 400px;">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="icon-circle bg-success bg-opacity-10 me-3">
+                                        <i class="fas fa-user-check text-success fs-4"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0 text-muted">Buyers Survey (Last 15 Days)</h6>
+                                    </div>
+                                </div>
+                                <a href="#" class="text-success" data-page="buyer-survey">
+                                    <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                            <div style="height: 250px;">
+                                <canvas id="buyersLineChart" style="height: 100%; width: 100%;"></canvas>
+                            </div>
+                            <div class="mt-3 d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Total: <span id="buyersTotalCount">0</span></h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart.js -->
+                <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+                <script>
+                    document.addEventListener("DOMContentLoaded", function () {
+                        // Sellers Chart
+                        fetch('/admin/survey-graph-data/')
+                            .then(response => response.json())
+                            .then(data => {
+                                const ctx = document.getElementById('surveyLineChart').getContext('2d');
+                                new Chart(ctx, {
+                                    type: 'line',
+                                    data: {
+                                        labels: data.dates.map(date => {
+                                            const d = new Date(date);
+                                            return d.toLocaleDateString('en-US', { month: 'short', day: '2-digit' });
+                                        }),
+
+                                        datasets: [{
+                                            label: 'Sellers',
+                                            data: data.counts,
+                                            fill: false,
+                                            borderColor: 'rgb(75, 192, 192)',
+                                            tension: 0.3,
+                                            pointBackgroundColor: 'rgb(75, 192, 192)',
+                                            pointRadius: 4
+                                        }]
+                                    },
+                                    options: {
+                                        responsive: true,
+                                        maintainAspectRatio: false,
+                                        scales: {
+                                            y: {
+                                                beginAtZero: true,
+                                                ticks: { stepSize: 1 }
+                                            }
+                                        }
+                                    }
+                                });
+                                document.getElementById('surveyTotalCount').textContent = data.counts.reduce((a, b) => a + b, 0);
+                            });
+
+                        // Buyers Chart
+                        fetch('/admin/buyers-graph-data/')
+                            .then(response => response.json())
+                            .then(data => {
+                                const ctx = document.getElementById('buyersLineChart').getContext('2d');
+                                new Chart(ctx, {
+                                    type: 'line',
+                                    data: {
+                                        labels: data.dates.map(date => {
+                                            const d = new Date(date);
+                                            return d.toLocaleDateString('en-US', { month: 'short', day: '2-digit' });
+                                        }),
+
+                                        datasets: [{
+                                            label: 'Buyers',
+                                            data: data.counts,
+                                            fill: false,
+                                            borderColor: 'rgb(54, 162, 235)',
+                                            tension: 0.3,
+                                            pointBackgroundColor: 'rgb(54, 162, 235)',
+                                            pointRadius: 4
+                                        }]
+                                    },
+                                    options: {
+                                        responsive: true,
+                                        maintainAspectRatio: false,
+                                        scales: {
+                                            y: {
+                                                beginAtZero: true,
+                                                ticks: { stepSize: 1 }
+                                            }
+                                        }
+                                    }
+                                });
+                                document.getElementById('buyersTotalCount').textContent = data.counts.reduce((a, b) => a + b, 0);
+                            });
+                    });
+                </script>
+
+            </div>
+
+            <!-- Other Pages (Hidden by default) -->
+            <div id="users-page" class="page-content" style="display: none;">
+                <div class="bg-white p-3 p-md-4 rounded shadow-sm mb-4">
+                    <h2 class="mb-1">App Users</h2>
+
+                </div>
+                <!-- Customers Table: AppUser -->
+                <div class="bg-white p-3 p-md-4 rounded shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                        <h4 class="mb-0">App Users</h4>
+
+                        <div class="d-flex gap-2">
+                            <select class="form-select w-auto" id="genderFilter">
+                                <option value="">All Genders</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <button class="btn btn-success" id="downloadCsvBtn">
+                                Download CSV
+                            </button>
+                        </div>
+                    </div>
+
+
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="usersTable">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="d-none d-md-table-cell">#</th>
+                                    <th>Name</th>
+                                    <th class="d-none d-md-table-cell">Phone</th>
+                                    <th class="d-none d-md-table-cell">Email</th>
+                                    <th class="d-none d-md-table-cell">Gender</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <!-- Filled by AJAX -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <nav aria-label="Table pagination">
+                        <ul class="pagination justify-content-center mt-4" id="pagination">
+                            <!-- Filled by JS -->
+                        </ul>
+                    </nav>
+                </div>
+
+                <!-- Edit User Modal -->
+                <div class="modal fade" id="editUserModal" tabindex="-1">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Update User</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form id="editUserForm">
+                                    <input type="hidden" name="id">
+                                    <div class="mb-3">
+                                        <label>Name</label>
+                                        <input type="text" class="form-control" name="name" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label>Email</label>
+                                        <input type="email" class="form-control" name="email" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label>Phone</label>
+                                        <input type="text" class="form-control" name="phone" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label>Gender</label>
+                                        <select name="gender" class="form-select">
+                                            <option value="male">Male</option>
+                                            <option value="female">Female</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="submit" class="btn btn-primary">Update</button>
+                                        <button type="button" class="btn btn-secondary"
+                                            data-bs-dismiss="modal">Cancel</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delete Confirm Modal -->
+                <div class="modal fade" id="deleteConfirmModal" tabindex="-1">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Confirm Delete</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <p>Are you sure you want to delete this user?</p>
+                                <input type="hidden" id="deleteUserId">
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <script>
+                    document.addEventListener("DOMContentLoaded", function () {
+                        const pageSize = 5;
+                        let currentPage = 1;
+
+                        function showToast(message) {
+                            const toastMsg = document.getElementById("toastMsg");
+                            toastMsg.textContent = message;
+                            const toastElement = new bootstrap.Toast(document.getElementById("liveToast"));
+                            toastElement.show();
+                        }
+
+                        function fetchUsers() {
+                            const gender = document.getElementById("genderFilter").value;
+                            fetch(`/admin/users/?page=${currentPage}&gender=${gender}`)
+                                .then(res => res.json())
+                                .then(data => {
+                                    const tbody = document.getElementById("usersTableBody");
+                                    tbody.innerHTML = "";
+
+                                    data.users.forEach((user, i) => {
+                                        tbody.innerHTML += `
+                        <tr>
+                            <td class="d-none d-md-table-cell">${(data.page - 1) * pageSize + i + 1}</td>
+                            <td>
+                                <div class="fw-semibold">${user.name}</div>
+                                <div class="d-md-none small text-muted">${user.email}</div>
+                            </td>
+                            <td class="d-none d-md-table-cell">${user.phone}</td>
+                            <td class="d-none d-md-table-cell">${user.email}</td>
+                            <td class="d-none d-md-table-cell">${user.gender}</td>
+                            <td>
+                                <div class="btn-group">
+                                    <button class="btn btn-sm btn-outline-primary" onclick="openEditModal(${user.id})">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="openDeleteModal(${user.id})">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                                    });
+
+                                    const pagination = document.getElementById("pagination");
+                                    pagination.innerHTML = "";
+
+                                    for (let i = 1; i <= data.total_pages; i++) {
+                                        pagination.innerHTML += `
+                        <li class="page-item ${i === currentPage ? 'active' : ''}">
+                            <a class="page-link" href="#" onclick="goToPage(${i})">${i}</a>
+                        </li>
+                    `;
+                                    }
+                                });
+                        }
+
+                        window.goToPage = function (page) {
+                            currentPage = page;
+                            fetchUsers();
+                        }
+
+                        window.openEditModal = function (id) {
+                            fetch(`/admin/users/?id=${id}`)
+                                .then(res => res.json())
+                                .then(data => {
+                                    const form = document.getElementById("editUserForm");
+                                    form.id.value = data.id;
+                                    form.name.value = data.name;
+                                    form.email.value = data.email;
+                                    form.phone.value = data.phone;
+                                    form.gender.value = data.gender;
+                                    new bootstrap.Modal(document.getElementById("editUserModal")).show();
+                                });
+                        }
+
+                        document.getElementById("editUserForm").addEventListener("submit", function (e) {
+                            e.preventDefault();
+                            const formData = new FormData(this);
+                            fetch("/admin/users/update/", {
+                                method: "POST",
+                                body: formData,
+                            })
+                                .then(res => res.json())
+                                .then(data => {
+                                    if (data.success) {
+                                        bootstrap.Modal.getInstance(document.getElementById("editUserModal")).hide();
+                                        showToast("User updated successfully!");
+                                        fetchUsers();
+                                    }
+                                });
+                        });
+
+                        window.openDeleteModal = function (id) {
+                            document.getElementById("deleteUserId").value = id;
+                            new bootstrap.Modal(document.getElementById("deleteConfirmModal")).show();
+                        }
+
+                        document.getElementById("confirmDeleteBtn").addEventListener("click", function () {
+                            const id = document.getElementById("deleteUserId").value;
+                            fetch("/admin/users/delete/", {
+                                method: "POST",
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'X-CSRFToken': '{{ csrf_token }}'
+                                },
+                                body: JSON.stringify({ id })
+                            })
+                                .then(res => res.json())
+                                .then(data => {
+                                    if (data.success) {
+                                        bootstrap.Modal.getInstance(document.getElementById("deleteConfirmModal")).hide();
+                                        showToast("User deleted successfully!");
+                                        fetchUsers();
+                                    }
+                                });
+                        });
+
+                        document.getElementById("genderFilter").addEventListener("change", () => {
+                            currentPage = 1;
+                            fetchUsers();
+                        });
+
+                        fetchUsers();
+                    });
+                    document.getElementById("downloadCsvBtn").addEventListener("click", function () {
+                        const gender = document.getElementById("genderFilter").value;
+                        const url = `/admin/users/download/?gender=${encodeURIComponent(gender)}`;
+                        window.location.href = url;
+                    });
+
+                </script>
+            </div>
+
+            <div id="shopusers-page" class="page-content" style="display: none;">
+                <div class="bg-white p-3 p-md-4 rounded shadow-sm mb-4">
+                    <h2 class="mb-1">Shop Users</h2>
+
+                </div>
+
+                <div class="bg-white p-3 p-md-4 rounded shadow-sm">
+                    <h4 class="mb-4">Shop Users</h4>
+
+                    <!-- Filters -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-3">
+                            <select id="filterCategory" class="form-select">
+                                <option value="">All Categories</option>
+                                <option value="franchise">Franchise</option>
+                                <option value="local_store">Local Store</option>
+                                <option value="brand">Brand</option>
+
+                                <!-- Add more as needed -->
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <select id="filterDocs" class="form-select">
+                                <option value="">Shop Docs (GST and etc.)</option>
+                                <option value="yes">Yes</option>
+                                <option value="no">No</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <select id="filterIdProof" class="form-select">
+                                <option value="">ID Proof</option>
+                                <option value="yes">Yes</option>
+                                <option value="no">No</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 text-end mb-3">
+                            <button class="btn btn-success" id="downloadShopUsersCSV">
+                                Download CSV
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="d-none d-md-table-cell">#</th>
+                                    <th>Name</th>
+                                    <th class="d-none d-md-table-cell">Phone</th>
+                                    <th class="d-none d-md-table-cell">Email</th>
+                                    <th class="d-none d-md-table-cell">Shop Name</th>
+                                    <th class="d-none d-md-table-cell">Category</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="shopUsersTableBodyFilter">
+                                <!-- JS fills -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <ul class="pagination justify-content-center mt-4" id="paginationFilter"></ul>
+                </div>
+
+                <script>
+                    document.addEventListener("DOMContentLoaded", function () {
+                        const pageSize = 5;
+                        let currentPage = 1;
+
+                        function showshopToast(message) {
+                            const toastshopMsg = document.getElementById("toastMsg");
+                            toastshopMsg.textContent = message;
+                            const toastShopElement = new bootstrap.Toast(document.getElementById("liveToast"));
+                            toastShopElement.show();
+                        }
+
+                        const categorySelect = document.getElementById("filterCategory");
+                        const docsSelect = document.getElementById("filterDocs");
+                        const idProofSelect = document.getElementById("filterIdProof");
+
+                        function fetchFilteredShopUsers() {
+                            const category = categorySelect.value;
+                            const shop_docs = docsSelect.value;
+                            const id_proof = idProofSelect.value;
+
+                            const params = new URLSearchParams({
+                                page: currentPage,
+                                category,
+                                shop_docs,
+                                id_proof
+                            });
+
+                            fetch(`/admin/shop-users/filtered/?${params}`)
+                                .then(res => res.json())
+                                .then(data => {
+                                    const tbody = document.getElementById("shopUsersTableBodyFilter");
+                                    tbody.innerHTML = "";
+
+                                    data.users.forEach((user, i) => {
+                                        tbody.innerHTML += `
+                        <tr>
+                            <td class="d-none d-md-table-cell">${(data.page - 1) * pageSize + i + 1}</td>
+                            <td>
+                                <div class="fw-semibold">${user.name}</div>
+                                <div class="d-md-none small text-muted">${user.shop_name} (${user.shop_category})</div>
+                            </td>
+                            <td class="d-none d-md-table-cell">${user.phone}</td>
+                            <td class="d-none d-md-table-cell">${user.email}</td>
+                            <td class="d-none d-md-table-cell">${user.shop_name}</td>
+                            <td class="d-none d-md-table-cell">${user.shop_category}</td>
+                            <td>
+                                <div class="btn-group">
+                                    <button class="btn btn-sm btn-outline-info" onclick="viewShopUser(${user.id})">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="confirmDeleteShopUser(${user.id})">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>`;
+                                    });
+
+                                    const pagination = document.getElementById("paginationFilter");
+                                    pagination.innerHTML = "";
+                                    for (let i = 1; i <= data.total_pages; i++) {
+                                        pagination.innerHTML += `
+                        <li class="page-item ${i === currentPage ? 'active' : ''}">
+                            <a class="page-link" href="#" onclick="goToPageFilter(${i})">${i}</a>
+                        </li>`;
+                                    }
+                                });
+                        }
+
+                        function setupFilters() {
+                            [categorySelect, docsSelect, idProofSelect].forEach(el => {
+                                el.addEventListener("change", () => {
+                                    currentPage = 1;
+                                    fetchFilteredShopUsers();
+                                });
+                            });
+                        }
+
+                        window.goToPageFilter = function (page) {
+                            currentPage = page;
+                            fetchFilteredShopUsers();
+                        }
+
+                        window.viewShopUser = function (id) {
+                            fetch(`/admin/shop-users/details/?id=${id}`)
+                                .then(res => res.json())
+                                .then(user => {
+                                    document.getElementById("shopUserDetailsBody").innerHTML = `
+                    <p><strong>Name:</strong> ${user.name}</p>
+                    <p><strong>Email:</strong> ${user.email}</p>
+                    <p><strong>Phone:</strong> ${user.phone}</p>
+                    <p><strong>Shop Name:</strong> ${user.shop_name}</p>
+                    <p><strong>Category:</strong> ${user.shop_category}</p>
+                    <p><strong>Address:</strong> ${user.address}</p>
+                    <p><strong>City:</strong> ${user.city}</p>
+                    <p><strong>Pincode:</strong> ${user.pincode}</p>
+                    <p><strong>ID Proof:</strong> ${user.id_proof}</p>
+                    <p><strong>Shop Docs:</strong> ${user.shop_docs}</p>`;
+                                    new bootstrap.Modal(document.getElementById("viewShopUserModal")).show();
+                                });
+                        }
+
+                        window.confirmDeleteShopUser = function (id) {
+                            document.getElementById("shopUserDeleteId").value = id;
+                            new bootstrap.Modal(document.getElementById("shopUserDeleteConfirmModal")).show();
+                        }
+
+                        document.getElementById("shopUserConfirmDeleteBtn").addEventListener("click", function () {
+                            const id = document.getElementById("shopUserDeleteId").value;
+                            fetch("/admin/shop-users/delete/", {
+                                method: "POST",
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'X-CSRFToken': '{{ csrf_token }}'
+                                },
+                                body: JSON.stringify({ id })
+                            })
+                                .then(res => res.json())
+                                .then(data => {
+                                    if (data.success) {
+                                        bootstrap.Modal.getInstance(document.getElementById("shopUserDeleteConfirmModal")).hide();
+                                        showshopToast("Shop Deleted successfully!");
+                                        fetchFilteredShopUsers();
+                                    }
+                                });
+                        });
+
+                        document.getElementById("downloadShopUsersCSV").addEventListener("click", function () {
+                            const category = document.getElementById("filterCategory").value;
+                            const shop_docs = document.getElementById("filterDocs").value;
+                            const id_proof = document.getElementById("filterIdProof").value;
+
+                            const params = new URLSearchParams({
+                                category,
+                                shop_docs,
+                                id_proof
+                            });
+
+                            const downloadUrl = `/admin/shop-users/download/?${params.toString()}`;
+                            window.open(downloadUrl, '_blank');
+                        });
+
+
+
+                        setupFilters();
+                        fetchFilteredShopUsers();
+                    });
+                </script>
+
+
+                <!-- View Modal -->
+                <div class="modal fade" id="viewShopUserModal" tabindex="-1">
+                    <div class="modal-dialog modal-dialog-scrollable">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Shop Owner Details</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+
+                            <div class="modal-body" id="shopUserDetailsBody">
+                                <!-- Details filled via JS -->
+                            </div>
+
+                            <div class="modal-footer justify-content-center">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Shop User Delete Confirm Modal -->
+                <div class="modal fade" id="shopUserDeleteConfirmModal" tabindex="-1">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Confirm Delete</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <p>Are you sure you want to delete this shop owner?</p>
+                                <input type="hidden" id="shopUserDeleteId">
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-danger"
+                                    id="shopUserConfirmDeleteBtn">Delete</button>
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="delivery-page" class="page-content" style="display: none;">
+                <div class="bg-white p-3 p-md-4 rounded shadow-sm mb-4">
+                    <h2 class="mb-1">Delivery Users</h2>
+
+                </div>
+                <!-- Delivery Partners Table Section -->
+                <div class="bg-white p-3 p-md-4 rounded shadow-sm mt-4">
+                    <h4 class="mb-4">Delivery Partners</h4>
+
+                    <div class="mb-3">
+                        <div class="row g-2">
+                            <div class="col-12 col-md-6 col-lg-3">
+                                <select id="genderFilter" class="form-select">
+                                    <option value="">All Genders</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12 col-md-6 col-lg-3">
+                                <select id="vehicleFilter" class="form-select">
+                                    <option value="">All Vehicles</option>
+                                    <option value="two_wheeler">Two Wheeler</option>
+                                    <option value="four_wheeler">Four Wheeler</option>
+                                    <option value="three_wheeler">Three Wheeler</option>
+                                    <option value="commercial">Commercial Vehicle (Truck/Van)</option>
+                                    <option value="no_vehicle">No Vehicle</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12 col-md-6 col-lg-2">
+                                <select id="licenseFilter" class="form-select">
+                                    <option value="">License</option>
+                                    <option value="yes">Yes</option>
+                                    <option value="no">No</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12 col-md-6 col-lg-2">
+                                <button class="btn btn-primary w-100" onclick="fetchDeliveryPartners()">Apply
+                                    Filters</button>
+                            </div>
+
+                            <div class="col-12 col-lg-2">
+                                <button class="btn btn-success w-100" onclick="downloadDeliveryCSV()">Download
+                                    CSV</button>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="d-none d-md-table-cell">#</th>
+                                    <th>Name</th>
+                                    <th class="d-none d-md-table-cell">Phone</th>
+                                    <th class="d-none d-md-table-cell">Email</th>
+                                    <th class="d-none d-md-table-cell">Gender</th>
+                                    <th class="d-none d-md-table-cell">Vehicle</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="deliveryPartnerTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <ul class="pagination justify-content-center mt-4" id="deliveryPagination"></ul>
+                </div>
+
+                <!-- View Modal -->
+                <div class="modal fade" id="viewDeliveryPartnerModal" tabindex="-1">
+                    <div class="modal-dialog modal-dialog-scrollable">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Delivery Partner Details</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body" id="deliveryPartnerDetailsBody">
+                                <!-- JS fills -->
+                            </div>
+                            <div class="modal-footer justify-content-center">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delete Confirm Modal -->
+                <div class="modal fade" id="deleteDeliveryPartnerConfirmModal" tabindex="-1">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Confirm Delete</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <p>Are you sure you want to delete this delivery partner?</p>
+                                <input type="hidden" id="deliveryPartnerDeleteId">
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-danger"
+                                    id="confirmDeleteDeliveryPartner">Delete</button>
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <script>
+                    const deliveryPageSize = 5;
+                    let deliveryCurrentPage = 1;
+
+                    function fetchDeliveryPartners() {
+                        const gender = document.getElementById("genderFilter").value;
+                        const vehicle = document.getElementById("vehicleFilter").value;
+                        const hasLicense = document.getElementById("licenseFilter").value;
+
+                        fetch(`/admin/delivery-partners/?page=${deliveryCurrentPage}&gender=${gender}&vehicle=${vehicle}&has_license=${hasLicense}`)
+                            .then(res => res.json())
+                            .then(data => {
+                                const tbody = document.getElementById("deliveryPartnerTableBody");
+                                tbody.innerHTML = "";
+
+                                data.partners.forEach((user, i) => {
+                                    tbody.innerHTML += `
+                    <tr>
+                        <td class="d-none d-md-table-cell">${(data.page - 1) * deliveryPageSize + i + 1}</td>
+                        <td>
+                            <div class="fw-semibold">${user.name}</div>
+                            <div class="d-md-none small text-muted">${user.email}</div>
+                        </td>
+                        <td class="d-none d-md-table-cell">${user.phone}</td>
+                        <td class="d-none d-md-table-cell">${user.email}</td>
+                        <td class="d-none d-md-table-cell">${capitalize(user.gender)}</td>
+                        <td class="d-none d-md-table-cell">${user.vehicle}</td>
+                        <td>
+                            <div class="btn-group">
+                                <button class="btn btn-sm btn-outline-info" onclick="viewDeliveryPartner(${user.id})">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" onclick="confirmDeleteDeliveryPartner(${user.id})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>`;
+                                });
+
+                                const pagination = document.getElementById("deliveryPagination");
+                                pagination.innerHTML = "";
+                                for (let i = 1; i <= data.total_pages; i++) {
+                                    pagination.innerHTML += `
+                    <li class="page-item ${i === deliveryCurrentPage ? 'active' : ''}">
+                        <a class="page-link" href="#" onclick="goToDeliveryPage(${i})">${i}</a>
+                    </li>`;
+                                }
+                            });
+                    }
+
+                    function capitalize(str) {
+                        return str.charAt(0).toUpperCase() + str.slice(1);
+                    }
+
+                    function goToDeliveryPage(page) {
+                        deliveryCurrentPage = page;
+                        fetchDeliveryPartners();
+                    }
+
+                    function downloadDeliveryCSV() {
+                        const gender = document.getElementById("genderFilter").value;
+                        const vehicle = document.getElementById("vehicleFilter").value;
+                        const hasLicense = document.getElementById("licenseFilter").value;
+
+                        let url = `/admin/delivery-partners/export-csv/?`;
+
+                        if (gender) url += `gender=${gender}&`;
+                        if (vehicle) url += `vehicle=${vehicle}&`;
+                        if (hasLicense) url += `has_license=${hasLicense}&`;
+
+                        window.open(url, "_blank");
+                    }
+
+
+                    // Modal functions (no changes)
+                    function viewDeliveryPartner(id) {
+                        fetch(`/admin/delivery-partners/details/?id=${id}`)
+                            .then(res => res.json())
+                            .then(user => {
+                                document.getElementById("deliveryPartnerDetailsBody").innerHTML = `
+                    <p><strong>Name:</strong> ${user.name}</p>
+                    <p><strong>Email:</strong> ${user.email}</p>
+                    <p><strong>Phone:</strong> ${user.phone}</p>
+                    <p><strong>DOB:</strong> ${user.dob}</p>
+                    <p><strong>Gender:</strong> ${capitalize(user.gender)}</p>
+                    <p><strong>Address:</strong> ${user.address}</p>
+                    <p><strong>City:</strong> ${user.city}</p>
+                    <p><strong>Pincode:</strong> ${user.pincode}</p>
+                    <p><strong>Has License:</strong> ${user.has_license}</p>
+                    <p><strong>Vehicle:</strong> ${user.vehicle}</p>
+                    <p><strong>Submitted At:</strong> ${user.submitted_at}</p>`;
+                                new bootstrap.Modal(document.getElementById("viewDeliveryPartnerModal")).show();
+                            });
+                    }
+
+                    function confirmDeleteDeliveryPartner(id) {
+                        document.getElementById("deliveryPartnerDeleteId").value = id;
+                        new bootstrap.Modal(document.getElementById("deleteDeliveryPartnerConfirmModal")).show();
+                    }
+
+                    document.getElementById("confirmDeleteDeliveryPartner").addEventListener("click", function () {
+                        const id = document.getElementById("deliveryPartnerDeleteId").value;
+                        fetch("/admin/delivery-partners/delete/", {
+                            method: "POST",
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRFToken': '{{ csrf_token }}'
+                            },
+                            body: JSON.stringify({ id })
+                        })
+                            .then(res => res.json())
+                            .then(data => {
+                                if (data.success) {
+                                    bootstrap.Modal.getInstance(document.getElementById("deleteDeliveryPartnerConfirmModal")).hide();
+                                    fetchDeliveryPartners();
+                                }
+                            });
+                    });
+
+                    // Initial load
+                    document.addEventListener("DOMContentLoaded", function () {
+                        fetchDeliveryPartners();
+                    });
+                </script>
+
+
+
+
+            </div>
+
+            <div id="contact-page" class="page-content" style="display: none;">
+                <div class="bg-white p-3 p-md-4 rounded shadow-sm mb-4">
+                    <h2 class="mb-1">Contact Inquiries</h2>
+
+                </div>
+                <!-- Contact Messages Section -->
+                <!-- Contact Messages Admin Table -->
+                <div class="bg-white p-3 p-md-4 rounded shadow-sm">
+                    <h4 class="mb-4">Contact Messages</h4>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="d-none d-md-table-cell">#</th>
+                                    <th>Name</th>
+                                    <th class="d-none d-md-table-cell">Email</th>
+                                    <th class="d-none d-md-table-cell">Phone</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="contactMessagesTableBody">
+                                <!-- JS fills -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <ul class="pagination justify-content-center mt-4" id="contactMessagesPagination"></ul>
+                </div>
+
+                <!-- View Contact Message Modal -->
+                <div class="modal fade" id="viewContactMessageModal" tabindex="-1">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Contact Message</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body" id="contactMessageDetailsBody">
+                                <!-- Details filled via JS -->
+                            </div>
+                            <div class="modal-footer justify-content-center">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delete Contact Message Confirm Modal -->
+                <div class="modal fade" id="contactMessageDeleteConfirmModal" tabindex="-1">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Confirm Delete</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <p>Are you sure you want to delete this contact message?</p>
+                                <input type="hidden" id="contactMessageDeleteId">
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-danger"
+                                    id="contactMessageConfirmDeleteBtn">Delete</button>
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <script>
+                    document.addEventListener("DOMContentLoaded", function () {
+                        const pageSize = 5;
+                        let currentPage = 1;
+
+                        function fetchContactMessages() {
+                            fetch(`/admin/contact-messages/?page=${currentPage}`)
+                                .then(res => res.json())
+                                .then(data => {
+                                    const tbody = document.getElementById("contactMessagesTableBody");
+                                    tbody.innerHTML = "";
+
+                                    data.messages.forEach((msg, i) => {
+                                        tbody.innerHTML += `
+                        <tr>
+                            <td class="d-none d-md-table-cell">${(data.page - 1) * pageSize + i + 1}</td>
+                            <td>${msg.name}</td>
+                            <td class="d-none d-md-table-cell">${msg.email}</td>
+                            <td class="d-none d-md-table-cell">${msg.phone}</td>
+                            <td>
+                                <div class="btn-group">
+                                    <button class="btn btn-sm btn-outline-info" onclick="viewContactMessage(${msg.id})">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="confirmDeleteContactMessage(${msg.id})">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>`;
+                                    });
+
+                                    const pagination = document.getElementById("contactMessagesPagination");
+                                    pagination.innerHTML = "";
+                                    for (let i = 1; i <= data.total_pages; i++) {
+                                        pagination.innerHTML += `
+                        <li class="page-item ${i === currentPage ? 'active' : ''}">
+                            <a class="page-link" href="#" onclick="goToContactMessagePage(${i})">${i}</a>
+                        </li>`;
+                                    }
+                                });
+                        }
+
+                        window.goToContactMessagePage = function (page) {
+                            currentPage = page;
+                            fetchContactMessages();
+                        }
+
+                        window.viewContactMessage = function (id) {
+                            fetch(`/admin/contact-messages/details/?id=${id}`)
+                                .then(res => res.json())
+                                .then(msg => {
+                                    document.getElementById("contactMessageDetailsBody").innerHTML = `
+                    <p><strong>Name:</strong> ${msg.name}</p>
+                    <p><strong>Email:</strong> ${msg.email}</p>
+                    <p><strong>Phone:</strong> ${msg.phone}</p>
+                    <p><strong>Message:</strong><br>${msg.message}</p>`;
+                                    new bootstrap.Modal(document.getElementById("viewContactMessageModal")).show();
+                                });
+                        }
+
+                        window.confirmDeleteContactMessage = function (id) {
+                            document.getElementById("contactMessageDeleteId").value = id;
+                            new bootstrap.Modal(document.getElementById("contactMessageDeleteConfirmModal")).show();
+                        }
+
+                        document.getElementById("contactMessageConfirmDeleteBtn").addEventListener("click", function () {
+                            const id = document.getElementById("contactMessageDeleteId").value;
+                            fetch("/admin/contact-messages/delete/", {
+                                method: "POST",
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'X-CSRFToken': '{{ csrf_token }}'
+                                },
+                                body: JSON.stringify({ id })
+                            })
+                                .then(res => res.json())
+                                .then(data => {
+                                    if (data.success) {
+                                        bootstrap.Modal.getInstance(document.getElementById("contactMessageDeleteConfirmModal")).hide();
+                                        fetchContactMessages();
+                                    } else {
+                                        alert("Failed to delete message. Try again.");
+                                    }
+                                });
+                        });
+
+                        fetchContactMessages();
+                    });
+                </script>
+
+            </div>
+
+            <div id="seller-survey-page" class="page-content" style="display: none;">
+                <div class="bg-white p-3 p-md-4 rounded shadow-sm mb-4">
+                    <h2 class="mb-1">Sellers Survey</h2>
+
+
+                </div>
+
+                <div class="bg-white p-3 p-md-4 rounded shadow-sm">
+                    <div class="mb-4">
+                        <div class="row align-items-center g-2">
+                            <div class="col-12 col-lg-9">
+                                <h4 class="mb-0 text-center text-lg-start">Survey Entries</h4>
+                            </div>
+                            <div class="col-12 col-lg-3 text-center text-lg-end">
+                                <button class="btn btn-success w-100 w-lg-auto"
+                                    onclick="downloadSellerSurveyCSV()">Download CSV</button>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="d-none d-md-table-cell">#</th>
+                                    <th>Name</th>
+                                    <th class="d-none d-md-table-cell">Business Name</th>
+                                    <th class="d-none d-md-table-cell">Phone</th>
+                                    <th class="d-none d-md-table-cell">State</th>
+                                    <th class="d-none d-md-table-cell">Category</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sellerSurveyTableBody">
+                                <!-- JS fills this -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <ul class="pagination justify-content-center mt-4" id="sellerSurveyPagination"></ul>
+                </div>
+
+                <!-- View Modal -->
+                <div class="modal fade" id="viewSellerSurveyModal" tabindex="-1">
+                    <div class="modal-dialog modal-dialog-scrollable modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Seller Survey Details</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                    aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div id="sellerSurveyDetails"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delete Confirmation Modal -->
+                <div class="modal fade" id="deleteSellerSurveyModal" tabindex="-1">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Confirm Deletion</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                    aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <p>Are you sure you want to delete this survey entry?</p>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                <button type="button" class="btn btn-danger"
+                                    id="confirmDeleteSellerSurvey">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <script>
+                    document.addEventListener("DOMContentLoaded", function () {
+                        let currentPage = 1;
+                        fetchSellerSurveys(currentPage);
+
+                        function fetchSellerSurveys(page) {
+                            fetch(`/admin/seller-survey/list/?page=${page}`)
+                                .then(res => res.json())
+                                .then(data => {
+                                    const tbody = document.getElementById("sellerSurveyTableBody");
+                                    tbody.innerHTML = "";
+
+                                    data.surveys.forEach((s, index) => {
+                                        const row = document.createElement("tr");
+                                        row.innerHTML = `
+                            <td class="d-none d-md-table-cell">${(page - 1) * 5 + index + 1}</td>
+                            <td>${s.name}</td>
+                            <td class="d-none d-md-table-cell">${s.business_name}</td>
+                            <td class="d-none d-md-table-cell">${s.phone}</td>
+                            <td class="d-none d-md-table-cell">${s.state}</td>
+                            <td class="d-none d-md-table-cell">${s.category}</td>
+                            <td>
+                                <button class="btn btn-sm btn-primary me-1" onclick="viewSellerSurvey(${s.id})">View</button>
+                                <button class="btn btn-sm btn-danger" onclick="confirmDeleteSurvey(${s.id})">Delete</button>
+                            </td>
+                        `;
+                                        tbody.appendChild(row);
+                                    });
+
+                                    renderPagination(data.current_page, data.total_pages);
+                                });
+                        }
+
+                        function renderPagination(current, total) {
+                            const pagination = document.getElementById("sellerSurveyPagination");
+                            pagination.innerHTML = "";
+
+                            for (let i = 1; i <= total; i++) {
+                                const li = document.createElement("li");
+                                li.className = "page-item" + (i === current ? " active" : "");
+                                li.innerHTML = `<a class="page-link" href="#">${i}</a>`;
+                                li.addEventListener("click", (e) => {
+                                    e.preventDefault();
+                                    currentPage = i;
+                                    fetchSellerSurveys(currentPage);
+                                });
+                                pagination.appendChild(li);
+                            }
+                        }
+
+                        window.viewSellerSurvey = function (id) {
+                            fetch(`/admin/seller-survey/detail/${id}/`)
+                                .then(res => res.json())
+                                .then(data => {
+                                    const container = document.getElementById("sellerSurveyDetails");
+                                    container.innerHTML = Object.entries(data).map(
+                                        ([key, val]) => `<p><strong>${key}:</strong> ${val}</p>`
+                                    ).join("");
+                                    new bootstrap.Modal(document.getElementById("viewSellerSurveyModal")).show();
+                                });
+                        };
+
+                        let deleteId = null;
+
+                        window.confirmDeleteSurvey = function (id) {
+                            deleteId = id;
+                            new bootstrap.Modal(document.getElementById("deleteSellerSurveyModal")).show();
+                        };
+
+                        document.getElementById("confirmDeleteSellerSurvey").addEventListener("click", function () {
+                            if (deleteId) {
+                                fetch(`/admin/seller-survey/delete/${deleteId}/`, {
+                                    method: "DELETE",
+                                    headers: {
+                                        "X-CSRFToken": getCookie("csrftoken")
+                                    }
+                                }).then(res => res.json()).then(res => {
+                                    if (res.success) {
+                                        fetchSellerSurveys(currentPage);
+                                        bootstrap.Modal.getInstance(document.getElementById("deleteSellerSurveyModal")).hide();
+                                    }
+                                });
+                            }
+                        });
+
+                        function getCookie(name) {
+                            let cookieValue = null;
+                            if (document.cookie && document.cookie !== "") {
+                                const cookies = document.cookie.split(";");
+                                for (let i = 0; i < cookies.length; i++) {
+                                    const cookie = cookies[i].trim();
+                                    if (cookie.startsWith(name + "=")) {
+                                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                                        break;
+                                    }
+                                }
+                            }
+                            return cookieValue;
+                        }
+
+                        window.downloadSellerSurveyCSV = function () {
+                            window.location.href = "/admin/seller-survey/download/";
+                        };
+                    });
+                </script>
+            </div>
+
+            <div id="buyer-survey-page" class="page-content" style="display: none;">
+                <div class="bg-white p-3 p-md-4 rounded shadow-sm mb-4">
+                    <h2 class="mb-1">Buyer Survey</h2>
+
+                </div>
+                <!-- Contact Messages Section -->
+                <div class="bg-white p-3 p-md-4 rounded shadow-sm">
+                    <div class="mb-4">
+                        <div class="row align-items-center g-2">
+                            <div class="col-12 col-lg-9">
+                                <h4 class="mb-0 text-center text-lg-start">Survey Entries</h4>
+                            </div>
+                            <div class="col-12 col-lg-3 text-center text-lg-end">
+                                <a href="/admin/buyers-survey/download-csv/"
+                                    class="btn btn-success w-100 w-lg-auto">Download CSV</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="d-none d-md-table-cell">#</th>
+                                <th>Name</th>
+                                <th class="d-none d-md-table-cell">State</th>
+                                <th class="d-none d-md-table-cell">City</th>
+                                <th class="d-none d-md-table-cell">Shopping Pref.</th>
+                                <th>Phone</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="buyersSurveyTableBody">
+                            <!-- JS fills -->
+                        </tbody>
+                    </table>
+                </div>
+                <ul class="pagination justify-content-center mt-4" id="buyersSurveyPagination"></ul>
+
+                
+            <!-- View Modal -->
+            <div class="modal fade" id="viewBuyerSurveyModal" tabindex="-1" aria-labelledby="viewBuyerSurveyLabel"
+                aria-hidden="true">
+                <div class="modal-dialog modal-dialog-scrollable modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="viewBuyerSurveyLabel">Buyer Survey Details</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body" id="buyerSurveyDetails">
+                            <!-- JS fills -->
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delete Confirm Modal -->
+            <div class="modal fade" id="deleteBuyerSurveyModal" tabindex="-1" aria-labelledby="deleteBuyerSurveyLabel"
+                aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header text-danger">
+                            <h5 class="modal-title" id="deleteBuyerSurveyLabel">Confirm Delete</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            Are you sure you want to delete this survey entry?
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <button id="confirmDeleteBuyerSurvey" type="button" class="btn btn-danger">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <script>
+                document.addEventListener("DOMContentLoaded", function () {
+                    let currentPage = 1;
+                    let deleteId = null;
+
+                    function fetchBuyersSurveys(page = 1) {
+                        fetch(`/admin/buyers-survey/list/?page=${page}`)
+                            .then(res => res.json())
+                            .then(data => {
+                                const tbody = document.getElementById("buyersSurveyTableBody");
+                                tbody.innerHTML = "";
+                                data.surveys.forEach((s, index) => {
+                                    const row = document.createElement("tr");
+                                    row.innerHTML = `
+                        <td class="d-none d-md-table-cell">${(page - 1) * 10 + index + 1}</td>
+                        <td>${s.buyer_name}</td>
+                        <td class="d-none d-md-table-cell">${s.buyer_state}</td>
+                        <td class="d-none d-md-table-cell">${s.buyer_city}</td>
+                        <td class="d-none d-md-table-cell">${s.buyer_shopping_preference}</td>                 
+                        <td>${s.buyer_phone}</td>
+                        <td>
+                            <button class="btn btn-sm btn-primary me-1" onclick="viewBuyerSurvey(${s.id})">View</button>
+                            <button class="btn btn-sm btn-danger" onclick="confirmDeleteBuyerSurvey(${s.id})">Delete</button>
+                        </td>
+                    `;
+                                    tbody.appendChild(row);
+                                });
+                                renderPagination(data.num_pages, data.current_page);
+                            });
+                    }
+
+                    function renderPagination(numPages, current) {
+                        const pagination = document.getElementById("buyersSurveyPagination");
+                        pagination.innerHTML = "";
+
+                        function createPageItem(page, text = null, active = false, disabled = false) {
+                            const li = document.createElement("li");
+                            li.className = `page-item ${active ? "active" : ""} ${disabled ? "disabled" : ""}`;
+                            const a = document.createElement("a");
+                            a.className = "page-link";
+                            a.href = "#";
+                            a.textContent = text || page;
+                            a.addEventListener("click", e => {
+                                e.preventDefault();
+                                if (!disabled && currentPage !== page) {
+                                    currentPage = page;
+                                    fetchBuyersSurveys(page);
+                                }
+                            });
+                            li.appendChild(a);
+                            return li;
+                        }
+
+                        // Previous
+                        pagination.appendChild(createPageItem(current - 1, "Previous", false, current === 1));
+
+                        // Pages
+                        for (let i = 1; i <= numPages; i++) {
+                            pagination.appendChild(createPageItem(i, null, i === current));
+                        }
+
+                        // Next
+                        pagination.appendChild(createPageItem(current + 1, "Next", false, current === numPages));
+                    }
+
+                    window.viewBuyerSurvey = function (id) {
+                        fetch(`/admin/buyers-survey/detail/${id}/`)
+                            .then(res => res.json())
+                            .then(data => {
+                                const container = document.getElementById("buyerSurveyDetails");
+                                container.innerHTML = Object.entries(data).map(([key, val]) => `<p><strong>${key}:</strong> ${val}</p>`).join("");
+                                new bootstrap.Modal(document.getElementById("viewBuyerSurveyModal")).show();
+                            });
+                    };
+
+                    window.confirmDeleteBuyerSurvey = function (id) {
+                        deleteId = id;
+                        new bootstrap.Modal(document.getElementById("deleteBuyerSurveyModal")).show();
+                    };
+
+                    document.getElementById("confirmDeleteBuyerSurvey").addEventListener("click", function () {
+                        if (deleteId) {
+                            fetch(`/admin/buyers-survey/delete/${deleteId}/`, {
+                                method: "DELETE",
+                                headers: {
+                                    "X-CSRFToken": getCookie("csrftoken")
+                                }
+                            }).then(res => res.json()).then(res => {
+                                if (res.success) {
+                                    fetchBuyersSurveys(currentPage);
+                                    bootstrap.Modal.getInstance(document.getElementById("deleteBuyerSurveyModal")).hide();
+                                }
+                            });
+                        }
+                    });
+
+                    function getCookie(name) {
+                        let cookieValue = null;
+                        if (document.cookie && document.cookie !== "") {
+                            const cookies = document.cookie.split(";");
+                            for (let i = 0; i < cookies.length; i++) {
+                                const cookie = cookies[i].trim();
+                                if (cookie.startsWith(name + "=")) {
+                                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                                    break;
+                                }
+                            }
+                        }
+                        return cookieValue;
+                    }
+
+                    // Initial fetch
+                    fetchBuyersSurveys();
+                });
+
+            </script>
+            </div>
+
+        </div>
+
+
+
+        <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 9999">
+            <div id="liveToast" class="toast align-items-center text-white bg-success border-0" role="alert">
+                <div class="d-flex">
+                    <div class="toast-body" id="toastMsg">Success message</div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto"
+                        data-bs-dismiss="toast"></button>
+                </div>
+            </div>
+        </div>
+
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Side bar toggle  -->
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                // Sidebar toggle functionality
+                const sidebarToggle = document.getElementById('sidebarToggle');
+                const sidebarCloseBtn = document.getElementById('sidebarCloseBtn');
+                const sidebar = document.getElementById('sidebar');
+                const mainContent = document.getElementById('mainContent');
+                const overlay = document.getElementById('overlay');
+
+                // Function to toggle sidebar
+                function toggleSidebar() {
+                    if (window.innerWidth < 992) {
+                        sidebar.classList.toggle('show');
+                        overlay.classList.toggle('show');
+                    } else {
+                        if (sidebar.style.marginLeft === '-250px') {
+                            sidebar.style.marginLeft = '0';
+                            mainContent.style.marginLeft = '250px';
+                        } else {
+                            sidebar.style.marginLeft = '-250px';
+                            mainContent.style.marginLeft = '0';
+                        }
+                    }
+                }
+
+                // Toggle sidebar on button click
+                sidebarToggle.addEventListener('click', toggleSidebar);
+
+                // Close sidebar on close button click
+                if (sidebarCloseBtn) {
+                    sidebarCloseBtn.addEventListener('click', function () {
+                        sidebar.classList.remove('show');
+                        overlay.classList.remove('show');
+                    });
+                }
+
+                // Close sidebar when clicking on overlay
+                overlay.addEventListener('click', function () {
+                    sidebar.classList.remove('show');
+                    overlay.classList.remove('show');
+                });
+
+                // Navigation functionality
+                const navLinks = document.querySelectorAll('.sidebar .nav-link');
+                const pageContents = document.querySelectorAll('.page-content');
+
+                navLinks.forEach(link => {
+                    link.addEventListener('click', function (e) {
+                        e.preventDefault();
+
+                        // Remove active class from all links
+                        navLinks.forEach(l => l.classList.remove('active'));
+
+                        // Add active class to clicked link
+                        this.classList.add('active');
+
+                        // Hide all page contents
+                        pageContents.forEach(page => page.style.display = 'none');
+
+                        // Show selected page content
+                        const targetPage = this.getAttribute('data-page') + '-page';
+                        const targetElement = document.getElementById(targetPage);
+                        if (targetElement) {
+                            targetElement.style.display = 'block';
+                        }
+
+                        // Close mobile sidebar after navigation
+                        if (window.innerWidth < 992) {
+                            sidebar.classList.remove('show');
+                            overlay.classList.remove('show');
+                        }
+                    });
+                });
+
+                // Search functionality
+                const searchInput = document.getElementById('searchInput');
+                if (searchInput) {
+                    searchInput.addEventListener('input', function () {
+                        const searchTerm = this.value.toLowerCase();
+                        const rows = document.querySelectorAll('#customersTable tbody tr');
+
+                        rows.forEach(row => {
+                            const text = row.textContent.toLowerCase();
+                            if (text.includes(searchTerm)) {
+                                row.style.display = '';
+                            } else {
+                                row.style.display = 'none';
+                            }
+                        });
+                    });
+                }
+
+                // Handle window resize
+                window.addEventListener('resize', function () {
+                    if (window.innerWidth >= 992) {
+                        sidebar.classList.remove('show');
+                        overlay.classList.remove('show');
+                        mainContent.style.marginLeft = sidebar.style.marginLeft === '-250px' ? '0' : '250px';
+                    } else {
+                        mainContent.style.marginLeft = '0';
+                    }
+                });
+
+                // Initialize animations
+                animateNumbers();
+            });
+        </script>
+        <!-- Page Reload script (page dont change) -->
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const links = document.querySelectorAll('[data-page]');
+                const pages = document.querySelectorAll('.page-content');
+
+                function showPage(pageId) {
+                    // Hide all page content
+                    pages.forEach(page => {
+                        page.style.display = 'none';
+                    });
+
+                    // Show the selected page
+                    const pageToShow = document.getElementById(`${pageId}-page`);
+                    if (pageToShow) {
+                        pageToShow.style.display = 'block';
+                        localStorage.setItem('activePage', pageId);
+                    }
+
+                    // Update nav-link active class
+                    links.forEach(link => {
+                        if (link.getAttribute('data-page') === pageId) {
+                            link.classList.add('active');
+                        } else {
+                            link.classList.remove('active');
+                        }
+                    });
+                }
+
+                // Nav link click
+                links.forEach(link => {
+                    link.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        const pageId = this.getAttribute('data-page');
+                        showPage(pageId);
+                    });
+                });
+
+                // On reload, load the last selected page
+                const savedPage = localStorage.getItem('activePage') || 'dashboard';
+                showPage(savedPage);
+            });
+        </script>
+
+        <!-- Profile form js  -->
+        <script>
+            document.querySelector("#profileForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const errorDiv = document.querySelector("#profileError");
+                errorDiv.classList.add("d-none");
+
+                fetch("{% url 'update_profile' %}", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRFToken": "{{ csrf_token }}",
+                    },
+                    body: JSON.stringify({
+                        first_name: document.querySelector("#firstName").value,
+                        last_name: document.querySelector("#lastName").value,
+                        email: document.querySelector("#email").value
+                    })
+                }).then(res => res.json()).then(data => {
+                    if (data.success) {
+                        const modal = bootstrap.Modal.getInstance(document.getElementById("profileModal"));
+                        modal.hide();
+                        showToast("Profile updated successfully", "success");
+                        setTimeout(() => location.reload(), 1500);
+                    } else {
+                        errorDiv.textContent = data.error || "Update failed";
+                        errorDiv.classList.remove("d-none");
+                    }
+                });
+            });
+            
+            // Password form js
+            document.querySelector("#passwordForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const errorDiv = document.querySelector("#passwordError");
+                errorDiv.classList.add("d-none");
+
+                const newPass = document.querySelector("#newPassword").value;
+                const confirmPass = document.querySelector("#confirmPassword").value;
+
+                fetch("{% url 'change_password' %}", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRFToken": "{{ csrf_token }}",
+                    },
+                    body: JSON.stringify({
+                        new_password: newPass,
+                        confirm_password: confirmPass
+                    })
+                }).then(res => res.json()).then(data => {
+                    if (data.success) {
+                        const modal = bootstrap.Modal.getInstance(document.getElementById("changePasswordModal"));
+                        modal.hide();
+                        showToast("Password updated. Please log in again.", "success");
+                        setTimeout(() => window.location.href = "{% url 'admin_logout' %}", 1500);
+                    } else {
+                        errorDiv.textContent = data.error || "Password change failed";
+                        errorDiv.classList.remove("d-none");
+                    }
+                });
+            });
+        </script>
+        <!-- toster script -->
+        <script>
+            function showToast(message, type = "success") {
+                const toastEl = document.getElementById("liveToast");
+                const toastMsg = document.getElementById("toastMsg");
+
+                toastMsg.textContent = message;
+
+                toastEl.classList.remove("bg-success", "bg-danger");
+                toastEl.classList.add(`bg-${type}`);
+
+                const toast = new bootstrap.Toast(toastEl);
+                toast.show();
+            }
+
+        </script>
+        <!-- Animate number on page load dashboard page -->
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                fetch("{% url 'dashboard_counts' %}")
+                    .then(response => response.json())
+                    .then(data => {
+                        animateNumbers([
+                            { elementId: 'totalInquiries', target: data.total_inquiries },
+                            { elementId: 'totalUsers', target: data.total_users },
+                            { elementId: 'totalShops', target: data.total_shops },
+                            { elementId: 'totalDelivery', target: data.total_delivery }
+                        ]);
+                    });
+            });
+
+            function animateNumbers(counters) {
+                counters.forEach(counter => {
+                    const el = document.getElementById(counter.elementId);
+                    let current = 0;
+                    const increment = counter.target / 100;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= counter.target) {
+                            current = counter.target;
+                            clearInterval(timer);
+                        }
+                        el.textContent = Math.floor(current).toLocaleString();
+                    }, 20);
+                });
+            }
+        </script>
+
+</body>
+
+</html>

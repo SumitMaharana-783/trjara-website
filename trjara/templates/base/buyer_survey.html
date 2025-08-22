@@ -1,0 +1,577 @@
+
+{% extends 'base/base.html' %}
+{% load static %}
+{% block title %}TrJaRa || Hyper local e-commerce{% endblock %}
+
+{% block extra_css %}
+<!-- AOS Library -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+<link rel="stylesheet" href="{% static 'css/buyers_survey.css' %}" />
+
+{% endblock %}
+
+
+{% block content %}
+
+    <div class="container-fluid">
+        <div class="form-container">
+            <div class="form-header">
+                <h1><i class="fas fa-shopping-cart"></i> TrJaRa Buyers Survey</h1>
+                <p>Share your shopping preferences and help us understand your needs</p>
+            </div>
+            
+            <div class="progress-bar"></div>
+            
+            <div class="form-body">
+                <form action="" target="_self" id="bootstrapForm" method="POST">
+                    {% csrf_token %}
+                    <!-- Basic Information Section -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-user"></i> Basic Information
+                        </h3>
+                        
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label for="name" class="form-label">Name *</label>
+                                <input type="text" name="buyer_name" class="form-control" id="name" required>
+                            </div>
+                            <div class="col-md-12 mb-3">
+                                <label for="phone" class="form-label">Phone/WhatsApp Number (for updates)</label>
+                                <input type="tel" name="buyer_phone" class="form-control" minlength="10" maxlength="10" pattern="\d{10}" id="phone">
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label for="city" class="form-label">City / Hometown *</label>
+                                <input type="text" name="buyer_city" class="form-control" id="city" required>
+                            </div>
+                            <div class="col-md-12 mb-3">
+                                <label for="state" class="form-label">State *</label>
+                                <select name="buyer_state" class="form-select" id="state" required>
+                                    <option value="">Select your state</option>
+                                    <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                    <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                                    <option value="Assam">Assam</option>
+                                    <option value="Bihar">Bihar</option>
+                                    <option value="Chhattisgarh">Chhattisgarh</option>
+                                    <option value="Goa">Goa</option>
+                                    <option value="Gujarat">Gujarat</option>
+                                    <option value="Haryana">Haryana</option>
+                                    <option value="Himachal Pradesh">Himachal Pradesh</option>
+                                    <option value="Jharkhand">Jharkhand</option>
+                                    <option value="Karnataka">Karnataka</option>
+                                    <option value="Kerala">Kerala</option>
+                                    <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                    <option value="Maharashtra">Maharashtra</option>
+                                    <option value="Manipur">Manipur</option>
+                                    <option value="Meghalaya">Meghalaya</option>
+                                    <option value="Mizoram">Mizoram</option>
+                                    <option value="Nagaland">Nagaland</option>
+                                    <option value="Odisha">Odisha</option>
+                                    <option value="Punjab">Punjab</option>
+                                    <option value="Rajasthan">Rajasthan</option>
+                                    <option value="Sikkim">Sikkim</option>
+                                    <option value="Tamil Nadu">Tamil Nadu</option>
+                                    <option value="Telangana">Telangana</option>
+                                    <option value="Tripura">Tripura</option>
+                                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                    <option value="Uttarakhand">Uttarakhand</option>
+                                    <option value="West Bengal">West Bengal</option>
+                                    <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+                                    <option value="Chandigarh">Chandigarh</option>
+                                    <option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu</option>
+                                    <option value="Lakshadweep">Lakshadweep</option>
+                                    <option value="Delhi (National Capital Territory)">Delhi (National Capital Territory)</option>
+                                    <option value="Puducherry">Puducherry</option>
+                                    <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                                    <option value="Ladakh">Ladakh</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Shopping Preferences Section -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-shopping-bag"></i> Shopping Preferences
+                        </h3>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">Your first shopping preference? *</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="buyer_shopping_preference" value="Online" id="pref_online" required>
+                                <label class="form-check-label" for="pref_online">Online</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="buyer_shopping_preference" value="Offline" id="pref_offline" required>
+                                <label class="form-check-label" for="pref_offline">Offline</label>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">What factors influence your decision to shop online instead of from a local store? *</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="buyer_influence_factors" value="Price" id="factor_price">
+                                <label class="form-check-label" for="factor_price">Price</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="buyer_influence_factors" value="Convenience" id="factor_convenience">
+                                <label class="form-check-label" for="factor_convenience">Convenience</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="buyer_influence_factors" value="Product variety" id="factor_variety">
+                                <label class="form-check-label" for="factor_variety">Product variety</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="buyer_influence_factors" value="Delivery" id="factor_delivery">
+                                <label class="form-check-label" for="factor_delivery">Delivery</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="buyer_influence_factors" value="Discount" id="factor_discount">
+                                <label class="form-check-label" for="factor_discount">Discount</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="buyer_influence_factors" value="No human interaction" id="factor_no_interaction">
+                                <label class="form-check-label" for="factor_no_interaction">No human interaction</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="buyer_influence_factors" value="Relationship" id="factor_relationship">
+                                <label class="form-check-label" for="factor_relationship">Relationship</label>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">What challenges do you face while shopping at local stores? *</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="buyer_local_shopping_challenges" value="High price" id="challenge_price">
+                                <label class="form-check-label" for="challenge_price">High price</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="buyer_local_shopping_challenges" value="Less convenience" id="challenge_convenience">
+                                <label class="form-check-label" for="challenge_convenience">Less convenience</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="buyer_local_shopping_challenges" value="Time taking" id="challenge_time">
+                                <label class="form-check-label" for="challenge_time">Time taking</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="buyer_local_shopping_challenges" value="Less product variety" id="challenge_variety">
+                                <label class="form-check-label" for="challenge_variety">Less product variety</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="buyer_local_shopping_challenges" value="No home delivery" id="challenge_delivery">
+                                <label class="form-check-label" for="challenge_delivery">No home delivery</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="buyer_local_shopping_challenges" value="Less discount" id="challenge_discount">
+                                <label class="form-check-label" for="challenge_discount">Less discount</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="buyer_local_shopping_challenges" value="Human interaction" id="challenge_interaction">
+                                <label class="form-check-label" for="challenge_interaction">Human interaction</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="buyer_local_shopping_challenges" value="All of the above" id="challenge_all">
+                                <label class="form-check-label" for="challenge_all">All of the above</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="buyer_local_shopping_challenges" value="Nothing" id="challenge_nothing">
+                                <label class="form-check-label" for="challenge_nothing">Nothing</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Local Store Experience Section -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-store"></i> Local Store Experience
+                        </h3>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">Are local stores able to meet your expectations in terms of product availability, quality and customer service? *</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="buyer_local_store_expectations" value="Yes" id="expectations_yes" required>
+                                <label class="form-check-label" for="expectations_yes">Yes</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="buyer_local_store_expectations" value="No" id="expectations_no" required>
+                                <label class="form-check-label" for="expectations_no">No</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="buyer_local_store_expectations" value="Sometimes" id="expectations_sometimes" required>
+                                <label class="form-check-label" for="expectations_sometimes">Sometimes</label>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">How important is the relationship you have with local store owners to your shopping decision? *</label>
+                            <div class="rating-container">
+                                <div class="rating-item">
+                                    <input class="form-check-input" type="radio" name="buyer_store_relationship_importance" value="1" id="relationship1" required>
+                                    <label class="form-check-label" for="relationship1">1</label>
+                                </div>
+                                <div class="rating-item">
+                                    <input class="form-check-input" type="radio" name="buyer_store_relationship_importance" value="2" id="relationship2" required>
+                                    <label class="form-check-label" for="relationship2">2</label>
+                                </div>
+                                <div class="rating-item">
+                                    <input class="form-check-input" type="radio" name="buyer_store_relationship_importance" value="3" id="relationship3" required>
+                                    <label class="form-check-label" for="relationship3">3</label>
+                                </div>
+                                <div class="rating-item">
+                                    <input class="form-check-input" type="radio" name="buyer_store_relationship_importance" value="4" id="relationship4" required>
+                                    <label class="form-check-label" for="relationship4">4</label>
+                                </div>
+                                <div class="rating-item">
+                                    <input class="form-check-input" type="radio" name="buyer_store_relationship_importance" value="5" id="relationship5" required>
+                                    <label class="form-check-label" for="relationship5">5</label>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between mt-2">
+                                <small class="text-muted">Not Important</small>
+                                <small class="text-muted">Very Important</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Online Platform Experience Section -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-laptop"></i> Online Platform Experience
+                        </h3>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">What do you find the most attractive about shopping on platforms like Amazon, Flipkart, Zepto? *</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="buyer_online_attraction" value="Discount" id="attractive_discount">
+                                <label class="form-check-label" for="attractive_discount">Discount</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="buyer_online_attraction" value="Fast delivery" id="attractive_delivery">
+                                <label class="form-check-label" for="attractive_delivery">Fast delivery</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="buyer_online_attraction" value="Variety" id="attractive_variety">
+                                <label class="form-check-label" for="attractive_variety">Variety</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="buyer_online_attraction" value="Convenience" id="attractive_convenience">
+                                <label class="form-check-label" for="attractive_convenience">Convenience</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="buyer_online_attraction" value="All of the above" id="attractive_all">
+                                <label class="form-check-label" for="attractive_all">All of the above</label>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">Have online platforms replaced some or all of your local shopping? *</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="buyer_online_replacement" value="Yes" id="replaced_yes" required>
+                                <label class="form-check-label" for="replaced_yes">Yes</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="buyer_online_replacement" value="No" id="replaced_no" required>
+                                <label class="form-check-label" for="replaced_no">No</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="buyer_online_replacement" value="Partially" id="replaced_partially" required>
+                                <label class="form-check-label" for="replaced_partially">Partially</label>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">Do you feel that local stores can compete with the benefits offered by online platforms? *</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="buyer_local_vs_online_competition" value="Yes" id="compete_yes" required>
+                                <label class="form-check-label" for="compete_yes">Yes</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="buyer_local_vs_online_competition" value="No" id="compete_no" required>
+                                <label class="form-check-label" for="compete_no">No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Local Business Impact Section -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-chart-line"></i> Local Business Impact
+                        </h3>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">Are local stores in your area suffering from the presence of e-commerce and quick-commerce companies? *</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="buyer_local_store_suffering" value="Yes" id="suffering_yes" required>
+                                <label class="form-check-label" for="suffering_yes">Yes</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="buyer_local_store_suffering" value="No" id="suffering_no" required>
+                                <label class="form-check-label" for="suffering_no">No</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="buyer_local_store_suffering" value="Not sure" id="suffering_not_sure" required>
+                                <label class="form-check-label" for="suffering_not_sure">Not sure</label>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">Do you think it is important to support local businesses in your area? *</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="buyer_support_local_importance" value="Yes" id="support_yes" required>
+                                <label class="form-check-label" for="support_yes">Yes</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="buyer_support_local_importance" value="No" id="support_no" required>
+                                <label class="form-check-label" for="support_no">No</label>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">Would you be more inclined to shop from local stores if they were available through a digital platform with features like easy browsing, home delivery, and discounts? *</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="buyer_digital_platform_inclination" value="Yes" id="digital_yes" required>
+                                <label class="form-check-label" for="digital_yes">Yes</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="buyer_digital_platform_inclination" value="No" id="digital_no" required>
+                                <label class="form-check-label" for="digital_no">No</label>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">What features would you expect from such a platform? *</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="buyer_expected_digital_features" value="Product variety" id="feature_variety">
+                                <label class="form-check-label" for="feature_variety">Product variety</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="buyer_expected_digital_features" value="Online payment" id="feature_payment">
+                                <label class="form-check-label" for="feature_payment">Online payment</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="buyer_expected_digital_features" value="No human interaction" id="feature_no_interaction">
+                                <label class="form-check-label" for="feature_no_interaction">No human interaction</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="buyer_expected_digital_features" value="Easy browsing" id="feature_browsing">
+                                <label class="form-check-label" for="feature_browsing">Easy browsing</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="buyer_expected_digital_features" value="Fast delivery" id="feature_delivery">
+                                <label class="form-check-label" for="feature_delivery">Fast delivery</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trust & Service Section -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-handshake"></i> Trust & Service
+                        </h3>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">Whom do you trust the most in terms of quality? *</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="buyer_trust_in_quality" value="Offline" id="trust_offline" required>
+                                <label class="form-check-label" for="trust_offline">Offline stores</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="buyer_trust_in_quality" value="Online" id="trust_online" required>
+                                <label class="form-check-label" for="trust_online">Online stores</label>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">You experienced better after-sales services with *</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="buyer_after_sales_experience" value="Local stores" id="service_local" required>
+                                <label class="form-check-label" for="service_local">Local stores</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="buyer_after_sales_experience" value="Online stores" id="service_online" required>
+                                <label class="form-check-label" for="service_online">Online stores</label>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">How do you usually prefer to pay when shopping locally? *</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="buyer_local_payment_preference" value="Cash" id="payment_cash" required>
+                                <label class="form-check-label" for="payment_cash">Cash</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="buyer_local_payment_preference" value="Cash/UPI" id="payment_cash_upi" required>
+                                <label class="form-check-label" for="payment_cash_upi">Cash/UPI</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="buyer_local_payment_preference" value="Card" id="payment_card" required>
+                                <label class="form-check-label" for="payment_card">Card</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="buyer_local_payment_preference" value="Pay later" id="payment_later" required>
+                                <label class="form-check-label" for="payment_later">Pay later</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Investment Interest Section -->
+                    <!--<div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-coins"></i> Investment Interest
+                        </h3>
+                        
+                         <div class="mb-4">
+                            <label class="form-label">Do you wish to support retailers and become our initial investor? *</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="buyer_investment_interest" value="Yes" id="investor_yes" required>
+                                <label class="form-check-label" for="investor_yes">Yes</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="buyer_investment_interest" value="No" id="investor_no" required>
+                                <label class="form-check-label" for="investor_no">No</label>
+                            </div>
+                        </div> -->
+                    </div>
+
+                    <!-- Hidden Fields -->
+                    <!-- <input type="hidden" name="fvv" value="1">
+                    <input type="hidden" name="fbzx" value="8525900285789516594">
+                    <input type="hidden" name="pageHistory" value="0"> -->
+
+                    <!-- Submit Button -->
+                    <div class="text-center mb-3">
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane me-2"></i>
+                            Submit Survey
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+<!-- Bootstrap success modal -->
+<div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="successModalLabel">Submission Successful</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        Thank you! Your survey has been submitted successfully.
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Error Modal -->
+<div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="errorModalLabel">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i>Error
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p id="errorModalMessage">An error occurred. Please try again.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById('bootstrapForm');
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const formData = new FormData(form);
+
+        fetch("{% url 'buyers_survey' %}", {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': formData.get('csrfmiddlewaretoken'),
+            },
+            body: formData,
+        })
+        .then(response => {
+            if (!response.ok) throw response;
+            return response.json();
+        })
+        .then(data => {
+            if (data.success) {
+                form.reset();
+                const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+                successModal.show();
+            }
+        })
+        .catch(async (error) => {
+            let errMsg = 'An error occurred. Please check your input.';
+            try {
+                if (error.json) {
+                    const errData = await error.json();
+                    if (errData.errors) {
+                        errMsg = Object.values(errData.errors).join("<br>");
+                    }
+                }
+            } catch (err) {
+                // fallback error message
+            }
+
+            // Set error message in modal
+            document.getElementById("errorModalMessage").innerHTML = errMsg;
+            const errorModal = new bootstrap.Modal(document.getElementById("errorModal"));
+            errorModal.show();
+        });
+    });
+});
+
+</script>
+
+
+
+<!-- form end -->
+
+{% endblock %}
+
+{% block extra_js %}
+
+
+<!-- You can add page-specific JS here if needed -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+    AOS.init({
+        duration: 800, // Default duration for animations
+        easing: "ease-in-out", // Smooth easing
+        once: true, // Animation only plays once
+        mirror: false, // Prevents animation from repeating when scrolling up
+    });
+</script>
+<script>
+  const successModal = document.getElementById('successModal');
+
+  if (successModal) {
+    successModal.addEventListener('hidden.bs.modal', function () {
+      window.location.href = '/';
+    });
+  }
+</script>
+
+<script src="{% static 'js/buyer_survey.js' %}"></script>
+{% endblock %}

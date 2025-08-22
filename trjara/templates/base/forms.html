@@ -1,0 +1,345 @@
+{% include 'base/thank_you.html' %}
+
+<!-- Delivery Modal -->
+<div class="modal fade" id="deliveryPartnerModal" tabindex="-1" aria-labelledby="deliveryPartnerModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog modal-lg"> <!-- Enlarged modal -->
+    <div class="modal-content rounded-4">
+      <div class="modal-header">
+        <h5 class="modal-title" id="deliveryPartnerModalLabel">Become a Delivery Partner</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form method="post">
+        {% csrf_token %}
+        <div class="modal-body">
+          <div class="container-fluid">
+
+            <div class="row g-3"><!-- Bootstrap gutters -->
+
+              <div class="col-12">
+                <label for="id_name" class="form-label">Name<span class="text-danger">*</span>
+                </label>
+                <input type="text" name="name" class="form-control" id="id_name" placeholder="Enter your full name"
+                  required>
+              </div>
+
+              <div class="col-md-6">
+                <label for="id_phone" class="form-label">Phone Number<span class="text-danger">*</span>
+                </label>
+                <input type="tel" name="phone" class="form-control" id="id_phone" placeholder="10-digit phone number"
+                  pattern="[0-9]{10}" maxlength="10" minlength="10" required>
+              </div>
+
+              <div class="col-md-6">
+                <label for="id_email" class="form-label">Email<span class="text-danger">*</span>
+                </label>
+                <input type="email" name="email" class="form-control" id="id_email" placeholder="abc123@email.com"
+                  required>
+              </div>
+
+              <div class="col-12">
+                <label for="id_dob" class="form-label">
+                  Date of Birth <span class="text-danger">*</span>
+                </label>
+                <input type="date" name="dob" class="form-control" id="id_dob" required>
+                <small class="text-muted">You must be at least 18 years old to apply.</small>
+              </div>
+
+
+              <div class="col-12">
+                <label class="form-label d-block mb-2">Gender<span class="text-danger">*</span>
+                </label>
+                <div class="form-check form-check-inline custom-radio">
+                  <input class="form-check-input" type="radio" name="gender" id="gender_male" value="male" required>
+                  <label class="form-check-label" for="gender_male">Male</label>
+                </div>
+                <div class="form-check form-check-inline custom-radio">
+                  <input class="form-check-input" type="radio" name="gender" id="gender_female" value="female">
+                  <label class="form-check-label" for="gender_female">Female</label>
+                </div>
+                <div class="form-check form-check-inline custom-radio">
+                  <input class="form-check-input" type="radio" name="gender" id="gender_other" value="other">
+                  <label class="form-check-label" for="gender_other">Other</label>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <label for="id_address" class="form-label">Address<span class="text-danger">*</span>
+                </label>
+                <textarea name="address" class="form-control" id="id_address" placeholder="Your complete address"
+                  required></textarea>
+              </div>
+
+              <div class="col-md-6">
+                <label for="id_city" class="form-label">City<span class="text-danger">*</span>
+                </label>
+                <input type="text" name="city" class="form-control" id="id_city" placeholder="Enter your city" required>
+              </div>
+
+              <div class="col-md-6">
+                <label for="id_pincode" class="form-label">Pincode<span class="text-danger">*</span>
+                </label>
+                <input type="text" name="pincode" class="form-control" id="id_pincode" placeholder="6-digit pincode"
+                  pattern="[0-9]{6}" maxlength="6" minlength="6" required>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label d-block mb-2">Do you have a valid driving license?<span
+                    class="text-danger">*</span>
+                </label>
+                <div class="form-check form-check-inline custom-radio">
+                  <input class="form-check-input" type="radio" name="has_license" id="license_yes" value="yes" required>
+                  <label class="form-check-label" for="license_yes">Yes</label>
+                </div>
+                <div class="form-check form-check-inline custom-radio">
+                  <input class="form-check-input" type="radio" name="has_license" id="license_no" value="no">
+                  <label class="form-check-label" for="license_no">No</label>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="id_vehicle" class="form-label">Vehicle Type<span class="text-danger">*</span>
+                </label>
+                <select name="vehicle" class="form-select" id="id_vehicle" required>
+                  <option value="">-- Select Vehicle Type --</option>
+                  <option value="two_wheeler">Two-Wheeler</option>
+                  <option value="four_wheeler">Four-Wheeler</option>
+                  <option value="commercial">Commercial Vehicle (Truck/Van)</option>
+                  <option value="no_vehicle">No Vehicle</option>
+                </select>
+              </div>
+
+              <div class="col-12 form-check mt-3">
+                <input type="checkbox" class="form-check-input" id="agree_terms" required>
+                <label class="form-check-label" for="agree_terms"> I agree to all the <a href="/terms"
+                    class="secondary-txt">terms and conditions</a>.<span class="text-danger">*</span></label>
+              </div>
+
+            </div> <!-- /.row -->
+          </div> <!-- /.container-fluid -->
+        </div>
+
+        <!-- Submit Button -->
+        <div class="modal-footer justify-content-center">
+          <button type="submit" class="btn btn-secondary-btn px-5" id="deliverySubmitBtn">
+            <span class="submit-text">Submit Application</span>
+            <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<!-- Shop Owner Modal -->
+<div class="modal fade" id="shopOwnerModal" tabindex="-1" aria-labelledby="shopOwnerModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content rounded-4">
+      <div class="modal-header">
+        <h5 class="modal-title" id="shopOwnerModalLabel">Become a Shop Owner</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form method="post">
+        {% csrf_token %}
+        <div class="modal-body">
+          <div class="container-fluid">
+            <div class="row g-3">
+
+              <!-- Name -->
+              <div class="col-12">
+                <label for="shop_owner_name" class="form-label">Name<span class="text-danger">*</span>
+                </label>
+                <input type="text" name="owner_name" class="form-control" id="shop_owner_name"
+                  placeholder="Enter your full name" required>
+              </div>
+
+              <!-- Phone -->
+              <div class="col-md-6">
+                <label for="shop_phone" class="form-label">Phone Number<span class="text-danger">*</span>
+                </label>
+                <input type="tel" name="phone" class="form-control" id="shop_phone" placeholder="10-digit mobile number"
+                  pattern="[0-9]{10}" maxlength="10" minlength="10" required>
+              </div>
+
+              <!-- Email -->
+              <div class="col-md-6">
+                <label for="shop_email" class="form-label">Email<span class="text-danger">*</span>
+                </label>
+                <input type="email" name="email" class="form-control" id="shop_email"
+                  placeholder="Enter your email address" required>
+              </div>
+
+              <div class="col-md-6">
+                <label for="shop_name" class="form-label">Shop/Brand Name<span class="text-danger">*</span>
+                </label>
+                <input type="text" name="shop_name" class="form-control" id="shop_name"
+                  placeholder="Enter your Shop name" required>
+              </div>
+
+              <!-- Shop Category -->
+              <div class="col-md-6">
+                <label for="shop_category" class="form-label">Shop Category<span class="text-danger">*</span>
+                </label>
+                <select name="shop_category" class="form-select" id="shop_category" required>
+                  <option value="">-- Select Category --</option>
+                  <option value="franchise">Franchise</option>
+                  <option value="local_store">Local Store</option>
+                  <option value="brand">Brand</option>
+                </select>
+              </div>
+
+              <!-- Address -->
+              <div class="col-12">
+                <label for="shop_address" class="form-label">Address<span class="text-danger">*</span>
+                </label>
+                <textarea name="address" class="form-control" id="shop_address" placeholder="Enter full address"
+                  required></textarea>
+              </div>
+
+              <!-- City -->
+              <div class="col-md-6">
+                <label for="shop_city" class="form-label">City<span class="text-danger">*</span>
+                </label>
+                <input type="text" name="city" class="form-control" id="shop_city" placeholder="Enter your city"
+                  required>
+              </div>
+
+
+              <!-- Pincode -->
+              <div class="col-md-6">
+                <label for="shop_pincode" class="form-label">Pincode<span class="text-danger">*</span>
+                </label>
+                <input type="text" name="pincode" class="form-control" id="shop_pincode"
+                  placeholder="6-digit area pincode" pattern="[0-9]{6}" maxlength="6" minlength="6" required>
+              </div>
+
+              <!-- ID Proof -->
+              <div class="col-md-6">
+                <label class="form-label d-block mb-2">Do you have a valid ID proof?<span class="text-danger">*</span>
+                </label>
+                <div class="form-check form-check-inline custom-radio">
+                  <input class="form-check-input" type="radio" name="id_proof" id="id_proof_yes" value="yes" required>
+                  <label class="form-check-label" for="id_proof_yes">Yes</label>
+                </div>
+                <div class="form-check form-check-inline custom-radio">
+                  <input class="form-check-input" type="radio" name="id_proof" id="id_proof_no" value="no" required>
+                  <label class="form-check-label" for="id_proof_no">No</label>
+                </div>
+              </div>
+
+              <!-- Shop Documents -->
+              <div class="col-md-6">
+                <label class="form-label d-block mb-2">Do you have shop documents (e.g., GST)?<span
+                    class="text-danger">*</span>
+                </label>
+                <div class="form-check form-check-inline custom-radio">
+                  <input class="form-check-input" type="radio" name="shop_docs" id="shop_docs_yes" value="yes" required>
+                  <label class="form-check-label" for="shop_docs_yes">Yes</label>
+                </div>
+                <div class="form-check form-check-inline custom-radio">
+                  <input class="form-check-input" type="radio" name="shop_docs" id="shop_docs_no" value="no" required>
+                  <label class="form-check-label" for="shop_docs_no">No</label>
+                </div>
+              </div>
+
+              <!-- Terms -->
+              <div class="col-12 form-check mt-3">
+                <input class="form-check-input" type="checkbox" id="terms_checkbox" required>
+                <label class="form-check-label" for="terms_checkbox">
+                  I agree to all the <a href="/terms" class="secondary-txt">terms and conditions</a>.<span
+                    class="text-danger">*</span>
+
+                </label>
+              </div>
+
+            </div> <!-- /.row -->
+          </div> <!-- /.container-fluid -->
+        </div>
+
+        <!-- Submit Button -->
+        <div class="modal-footer justify-content-center">
+          <button type="submit" class="btn btn-secondary-btn px-5" id="shopSubmitBtn">
+            <span class="submit-text">Submit Application</span>
+            <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- User / App User Modal -->
+<div class="modal fade" id="userModal" tabindex="-1" aria-labelledby="userModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4">
+      <div class="modal-header">
+        <h5 class="modal-title" id="userModalLabel">Become a Trjara Member</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form method="post">
+        {% csrf_token %}
+        <div class="modal-body">
+
+            <div id="userFormError" class="alert alert-danger d-none" role="alert"></div>
+          <!-- Name -->
+          <div class="mb-3">
+            <label for="user_name" class="form-label">Name<span class="text-danger">*</span>
+            </label>
+            <input type="text" name="name" class="form-control" id="user_name" placeholder="Enter your full name"
+              required>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label for="user_email" class="form-label">Email<span class="text-danger">*</span>
+            </label>
+            <input type="email" name="email" class="form-control" id="user_email" placeholder="Enter your email address"
+              required>
+          </div>
+
+          <!-- Phone -->
+          <div class="mb-3">
+            <label for="user_phone" class="form-label">Phone Number<span class="text-danger">*</span>
+            </label>
+            <input type="tel" name="phone" class="form-control" id="user_phone" placeholder="10-digit mobile number"
+              pattern="[0-9]{10}" maxlength="10" minlength="10" required>
+          </div>
+          <!-- Gender -->
+          <div class="mb-3">
+            <label class="form-label d-block mb-2">Gender<span class="text-danger">*</span>
+            </label>
+            <div class="form-check form-check-inline custom-radio">
+              <input class="form-check-input" type="radio" name="user_gender" id="user_gender_male" value="male"
+                required>
+              <label class="form-check-label" for="user_gender_male">Male</label>
+            </div>
+            <div class="form-check form-check-inline custom-radio">
+              <input class="form-check-input" type="radio" name="user_gender" id="user_gender_female" value="female">
+              <label class="form-check-label" for="user_gender_female">Female</label>
+            </div>
+            <div class="form-check form-check-inline custom-radio">
+              <input class="form-check-input" type="radio" name="user_gender" id="user_gender_other" value="other">
+              <label class="form-check-label" for="user_gender_other">Other</label>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- Submit Button -->
+
+        <div class="modal-footer justify-content-center">
+          <button type="submit" class="btn btn-secondary-btn px-4" id="userSubmitBtn">
+            <span class="submit-text">Submit Application</span>
+            <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

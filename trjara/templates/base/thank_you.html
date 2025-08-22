@@ -1,0 +1,26 @@
+{% load static %}
+
+<div class="modal fade" id="thankYouModal" tabindex="-1" aria-labelledby="thankYouLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 text-center p-4">
+      <div class="modal-header">
+        <h5 class="modal-title" id="deliveryPartnerModalLabel">Thank You</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <!-- Success Image -->
+        <img src="{% static 'images/main/thank_you.png' %}" alt="Thank You" class="img-fluid mb-3"
+          style="max-width: 200px;">
+
+        <!-- Title -->
+        <h5 class="modal-title mb-2" id="thankYouLabel">Thank you for filling the form!</h5>
+
+        <!-- Message -->
+        <p class="mb-0">Our team will contact you shortly.</p>
+
+        <!-- Close Button -->
+        <button type="button" class="btn btn-secondary-btn mt-4 px-4" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

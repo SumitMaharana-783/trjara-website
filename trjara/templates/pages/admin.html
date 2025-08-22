@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="{% static 'images/main/favicon.png' %}" type="image/png">
+    <title>TrJara | Admin</title>
+    <style>
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffffff;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        .centered-img {
+            max-width: 80%;
+            height: auto;
+        }
+
+        @media (max-width: 600px) {
+            .centered-img {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <img src="{% static 'images/main/meme.png' %}" alt="I am watching you!" class="centered-img">
+    </div>
+</body>
+
+</html>

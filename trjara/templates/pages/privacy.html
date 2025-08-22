@@ -1,0 +1,635 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Privacy Policy - TrJaRa || Hyper local e-commerce{% endblock %}
+
+{% load static %}
+
+{% block extra_css %}
+{% endblock %}
+
+{% block content %}
+<div class="container my-5" id="top">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Header -->
+            <div class="text-center mb-5">
+                <h1 class="secondary-txt mb-3">Privacy Policy</h1>
+                <p class="fourth-txt">TrJaRa - Hyper Local E-commerce Platform</p>
+                <p class="fifth-txt">Last updated: January 2024</p>
+            </div>
+
+            <!-- Introduction -->
+            <div class="mb-5">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header secondary-bg text-center">
+                        <h3 class="tertiary-txt mb-0">
+                            <i class="fas fa-shield-alt me-2"></i>Our Commitment to Your Privacy
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="fourth-txt mb-3">
+                            At TrJaRa, we understand that your privacy is fundamental to your trust in our platform.
+                            This Privacy Policy explains how we collect, use, protect, and share your personal
+                            information when you use our hyper-local e-commerce platform.
+                        </p>
+                        <p class="fourth-txt mb-3">
+                            We are committed to being transparent about our data practices and giving you control over
+                            your personal information. This policy applies to all users of our platform, including
+                            customers, shop owners, delivery partners, and app users.
+                        </p>
+                        <div class="fourth-bg p-3 rounded">
+                            <p class="fourth-txt mb-0">
+                                <strong>Your Trust Matters:</strong> We never sell your personal data to third parties
+                                and only collect information necessary to provide you with the best possible service on
+                                our platform.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Information We Collect -->
+            <div class="mb-5">
+                <h2 class="secondary-txt mb-4 text-center">Information We Collect</h2>
+
+                <div class="row g-4">
+                    <!-- Contact Form Card -->
+                    <div class="col-lg-6">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="card-header secondary-bg text-center">
+                                <h4 class="tertiary-txt mb-0">
+                                    <i class="fas fa-envelope me-2"></i>Contact Form Information
+                                </h4>
+                            </div>
+                            <div class="card-body">
+                                <p class="fourth-txt mb-3">
+                                    When you reach out to us through our contact forms, we collect the following
+                                    information to respond to your inquiries effectively:
+                                </p>
+                                <ul class="fourth-txt mb-3">
+                                    <li><i class="fas fa-user text-muted me-2"></i><strong>Full Name:</strong> To
+                                        personalize our communication</li>
+                                    <li><i class="fas fa-envelope text-muted me-2"></i><strong>Email Address:</strong>
+                                        To send you responses and updates</li>
+                                    <li><i class="fas fa-phone text-muted me-2"></i><strong>Phone Number:</strong> For
+                                        urgent matters requiring direct contact</li>
+                                    <li><i class="fas fa-map-marker-alt text-muted me-2"></i><strong>Address:</strong>
+                                        To understand your location for better service</li>
+                                </ul>
+                                <div class="alert alert-light border-0">
+                                    <small class="fourth-txt">
+                                        <strong>Purpose:</strong> Customer support, service inquiries, and platform
+                                        improvement feedback.
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- App User Card -->
+                    <div class="col-lg-6">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="card-header secondary-bg text-center">
+                                <h4 class="tertiary-txt mb-0">
+                                    <i class="fas fa-mobile-alt me-2"></i>App Users
+                                </h4>
+                            </div>
+                            <div class="card-body">
+                                <p class="fourth-txt mb-3">
+                                    For users who sign up for app launch notifications and general platform updates, we
+                                    collect minimal information:
+                                </p>
+                                <ul class="fourth-txt mb-3">
+                                    <li><i class="fas fa-user text-muted me-2"></i><strong>Name:</strong> To personalize
+                                        notifications and communications</li>
+                                    <li><i class="fas fa-envelope text-muted me-2"></i><strong>Email Address:</strong>
+                                        To send app launch updates and platform news</li>
+                                    <li><i class="fas fa-bell text-muted me-2"></i><strong>Notification
+                                            Preferences:</strong> Your choices for receiving updates</li>
+                                    <li><i class="fas fa-map-pin text-muted me-2"></i><strong>Location Data:</strong>
+                                        Only with your explicit permission for local services</li>
+                                </ul>
+                                <div class="alert alert-light border-0">
+                                    <small class="fourth-txt">
+                                        <strong>Purpose:</strong> App launch notifications, service updates, and
+                                        location-based features.
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Shop Owner Card -->
+                    <div class="col-lg-6">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="card-header secondary-bg text-center">
+                                <h4 class="tertiary-txt mb-0">
+                                    <i class="fas fa-store me-2"></i>Shop Owners
+                                </h4>
+                            </div>
+                            <div class="card-body">
+                                <p class="fourth-txt mb-3">
+                                    To onboard shop owners and ensure legitimate business operations, we collect
+                                    comprehensive business information:
+                                </p>
+                                <ul class="fourth-txt mb-3">
+                                    <li><i class="fas fa-user text-muted me-2"></i><strong>Owner Name:</strong> For
+                                        account identification and communication</li>
+                                    <li><i class="fas fa-envelope text-muted me-2"></i><strong>Email Address:</strong>
+                                        For business communications and order notifications</li>
+                                    <li><i class="fas fa-phone text-muted me-2"></i><strong>Phone Number:</strong> For
+                                        urgent business matters and customer support</li>
+                                    <li><i class="fas fa-store text-muted me-2"></i><strong>Shop Name:</strong> For
+                                        platform listing and customer identification</li>
+                                    <li><i class="fas fa-map-marker-alt text-muted me-2"></i><strong>Business
+                                            Address:</strong> For delivery logistics and verification</li>
+                                    <li><i class="fas fa-city text-muted me-2"></i><strong>City & Pincode:</strong> For
+                                        service area determination</li>
+                                    <li><i class="fas fa-tags text-muted me-2"></i><strong>Shop Category:</strong> For
+                                        proper product categorization</li>
+                                    <li><i class="fas fa-id-card text-muted me-2"></i><strong>Valid ID:</strong> <span
+                                            class="badge bg-light text-dark">Radio Selection</span> For identity
+                                        verification</li>
+                                    <li><i class="fas fa-file-alt text-muted me-2"></i><strong>Shop Documents:</strong>
+                                        <span class="badge bg-light text-dark">Radio Selection</span> For business
+                                        legitimacy</li>
+                                </ul>
+                                <div class="alert alert-light border-0">
+                                    <small class="fourth-txt">
+                                        <strong>Purpose:</strong> Business verification, order management, payment
+                                        processing, and regulatory compliance.
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Delivery Partner Card -->
+                    <div class="col-lg-6">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="card-header secondary-bg text-center">
+                                <h4 class="tertiary-txt mb-0">
+                                    <i class="fas fa-motorcycle me-2"></i>Delivery Partners
+                                </h4>
+                            </div>
+                            <div class="card-body">
+                                <p class="fourth-txt mb-3">
+                                    For delivery partner onboarding and safety verification, we collect detailed
+                                    personal and professional information:
+                                </p>
+                                <ul class="fourth-txt mb-3">
+                                    <li><i class="fas fa-user text-muted me-2"></i><strong>Full Name:</strong> For
+                                        identification and account management</li>
+                                    <li><i class="fas fa-phone text-muted me-2"></i><strong>Phone Number:</strong> For
+                                        delivery coordination and emergency contact</li>
+                                    <li><i class="fas fa-envelope text-muted me-2"></i><strong>Email Address:</strong>
+                                        For important updates and communications</li>
+                                    <li><i class="fas fa-map-marker-alt text-muted me-2"></i><strong>Address:</strong>
+                                        For service area assignment and verification</li>
+                                    <li><i class="fas fa-mail-bulk text-muted me-2"></i><strong>City & Pincode:</strong>
+                                        For delivery zone management</li>
+                                    <li><i class="fas fa-birthday-cake text-muted me-2"></i><strong>Date of
+                                            Birth:</strong> For age verification and legal compliance</li>
+                                    <li><i class="fas fa-venus-mars text-muted me-2"></i><strong>Gender:</strong> For
+                                        demographic records and safety measures</li>
+                                    <li><i class="fas fa-car text-muted me-2"></i><strong>Vehicle Type:</strong> For
+                                        delivery capacity and route planning</li>
+                                    <li><i class="fas fa-id-card text-muted me-2"></i><strong>Valid Driving
+                                            License:</strong> <span class="badge bg-light text-dark">Radio
+                                            Selection</span> For legal compliance</li>
+                                </ul>
+                                <div class="alert alert-light border-0">
+                                    <small class="fourth-txt">
+                                        <strong>Purpose:</strong> Safety verification, delivery assignment, payment
+                                        processing, and legal compliance.
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How We Use Information -->
+            <div class="mb-5">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header secondary-bg text-center">
+                        <h3 class="tertiary-txt mb-0">
+                            <i class="fas fa-cogs me-2"></i>How We Use Your Information
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="fourth-txt mb-4">
+                            We use your personal information solely to provide, improve, and protect our services.
+                            Here's how we use different types of information:
+                        </p>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5 class="primary-txt mb-3">
+                                    <i class="fas fa-server secondary-txt me-2"></i>Service Operations
+                                </h5>
+                                <ul class="fourth-txt mb-4">
+                                    <li>Process and fulfill orders efficiently</li>
+                                    <li>Coordinate deliveries between all parties</li>
+                                    <li>Provide customer support and resolve issues</li>
+                                    <li>Send important service notifications</li>
+                                    <li>Manage user accounts and preferences</li>
+                                    <li>Process payments securely</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5 class="primary-txt mb-3">
+                                    <i class="fas fa-chart-line secondary-txt me-2"></i>Platform Improvement
+                                </h5>
+                                <ul class="fourth-txt mb-4">
+                                    <li>Analyze usage patterns to improve features</li>
+                                    <li>Personalize your platform experience</li>
+                                    <li>Develop new services based on user needs</li>
+                                    <li>Ensure platform security and prevent fraud</li>
+                                    <li>Conduct research for service enhancement</li>
+                                    <li>Optimize delivery routes and timing</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="fourth-bg p-3 rounded">
+                            <h6 class="primary-txt mb-2">
+                                <i class="fas fa-hand-paper secondary-txt me-2"></i>Your Control
+                            </h6>
+                            <p class="fourth-txt mb-0">
+                                You can control how we use your information through your account settings, notification
+                                preferences, and by contacting us directly for specific requests.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Protection & Security -->
+            <div class="mb-5">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header secondary-bg text-center">
+                        <h3 class="tertiary-txt mb-0">
+                            <i class="fas fa-lock me-2"></i>Data Protection & Security
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="fourth-txt mb-4">
+                            Protecting your personal information is our top priority. We implement multiple layers of
+                            security to safeguard your data:
+                        </p>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6 class="primary-txt mb-3">Technical Safeguards</h6>
+                                <ul class="fourth-txt mb-3">
+                                    <li>End-to-end encryption for data transmission</li>
+                                    <li>Secure servers with regular security updates</li>
+                                    <li>Multi-factor authentication options</li>
+                                    <li>Regular security audits and penetration testing</li>
+                                    <li>Secure payment processing systems</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="primary-txt mb-3">Operational Safeguards</h6>
+                                <ul class="fourth-txt mb-3">
+                                    <li>Limited access to authorized personnel only</li>
+                                    <li>Employee training on data protection</li>
+                                    <li>Regular data backup and recovery procedures</li>
+                                    <li>Incident response and breach notification protocols</li>
+                                    <li>Compliance with data protection regulations</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-success border-0" role="alert">
+                            <h6 class="primary-txt mb-2">
+                                <i class="fas fa-certificate me-2"></i>Security Commitment
+                            </h6>
+                            <p class="fourth-txt mb-0">
+                                We continuously monitor and update our security measures to protect against evolving
+                                threats and ensure your data remains safe.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Sharing & Third Parties -->
+            <div class="mb-5">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header secondary-bg text-center">
+                        <h3 class="tertiary-txt mb-0">
+                            <i class="fas fa-share-alt me-2"></i>Data Sharing & Third Parties
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-info border-0 mb-4" role="alert">
+                            <h6 class="primary-txt mb-2">
+                                <i class="fas fa-ban me-2"></i>We Never Sell Your Data
+                            </h6>
+                            <p class="fourth-txt mb-0">
+                                TrJaRa does not sell, rent, or trade your personal information to third parties for
+                                marketing purposes. Your data is shared only in specific circumstances outlined below.
+                            </p>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6 class="primary-txt mb-3">
+                                    <i class="fas fa-handshake text-warning me-2"></i>Service Partners
+                                </h6>
+                                <p class="fourth-txt mb-2">We share limited data with trusted partners who help us
+                                    operate our platform:</p>
+                                <ul class="fourth-txt mb-3">
+                                    <li>Payment processors for secure transactions</li>
+                                    <li>Cloud service providers for data storage</li>
+                                    <li>Analytics services for platform improvement</li>
+                                    <li>Communication services for notifications</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="primary-txt mb-3">
+                                    <i class="fas fa-gavel text-danger me-2"></i>Legal Requirements
+                                </h6>
+                                <p class="fourth-txt mb-2">We may share information when legally required:</p>
+                                <ul class="fourth-txt mb-3">
+                                    <li>Court orders or legal processes</li>
+                                    <li>Government investigations</li>
+                                    <li>Protection of our rights and safety</li>
+                                    <li>Prevention of fraud or illegal activities</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="fourth-bg p-3 rounded">
+                            <p class="fourth-txt mb-0">
+                                <strong>Partner Agreements:</strong> All our service partners are bound by strict
+                                confidentiality agreements and are required to protect your data with the same level of
+                                security we maintain.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Your Privacy Rights -->
+            <div class="mb-5">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header secondary-bg text-center">
+                        <h3 class="tertiary-txt mb-0">
+                            <i class="fas fa-user-shield me-2"></i>Your Privacy Rights
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="fourth-txt mb-4">
+                            You have several rights regarding your personal information. We are committed to honoring
+                            these rights and making it easy for you to exercise them:
+                        </p>
+
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="text-center p-3 border rounded h-100">
+                                    <i class="fas fa-eye fa-2x secondary-txt mb-3"></i>
+                                    <h6 class="primary-txt">Right to Access</h6>
+                                    <p class="small fourth-txt">Request a copy of all personal data we hold about you,
+                                        including how it's being used.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center p-3 border rounded h-100">
+                                    <i class="fas fa-edit fa-2x secondary-txt mb-3"></i>
+                                    <h6 class="primary-txt">Right to Correction</h6>
+                                    <p class="small fourth-txt">Update or correct any inaccurate or incomplete personal
+                                        information in your account.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center p-3 border rounded h-100">
+                                    <i class="fas fa-trash fa-2x secondary-txt mb-3"></i>
+                                    <h6 class="primary-txt">Right to Deletion</h6>
+                                    <p class="small fourth-txt">Request deletion of your personal data, subject to legal
+                                        and business requirements.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center p-3 border rounded h-100">
+                                    <i class="fas fa-download fa-2x secondary-txt mb-3"></i>
+                                    <h6 class="primary-txt">Data Portability</h6>
+                                    <p class="small fourth-txt">Receive your data in a structured, machine-readable
+                                        format for transfer to another service.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center p-3 border rounded h-100">
+                                    <i class="fas fa-pause fa-2x secondary-txt mb-3"></i>
+                                    <h6 class="primary-txt">Processing Restriction</h6>
+                                    <p class="small fourth-txt">Request that we limit how we process your personal
+                                        information in certain circumstances.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center p-3 border rounded h-100">
+                                    <i class="fas fa-times-circle fa-2x secondary-txt mb-3"></i>
+                                    <h6 class="primary-txt">Withdraw Consent</h6>
+                                    <p class="small fourth-txt">Withdraw your consent for data processing where consent
+                                        is the legal basis for processing.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-warning border-0 mt-4" role="alert">
+                            <h6 class="primary-txt mb-2">
+                                <i class="fas fa-info-circle me-2"></i>How to Exercise Your Rights
+                            </h6>
+                            <p class="fourth-txt mb-0">
+                                To exercise any of these rights, please contact us using the information provided below.
+                                We will respond to your request within a reasonable timeframe and may need to verify
+                                your identity for security purposes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cookies & Tracking -->
+            <div class="mb-5">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header secondary-bg text-center">
+                        <h3 class="tertiary-txt mb-0">
+                            <i class="fas fa-cookie-bite me-2"></i>Cookies & Tracking Technologies
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="fourth-txt mb-4">
+                            We use cookies and similar technologies to enhance your experience on our platform. Here's
+                            what you need to know:
+                        </p>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6 class="primary-txt mb-3">What We Use Cookies For:</h6>
+                                <ul class="fourth-txt mb-3">
+                                    <li>Remember your login status and preferences</li>
+                                    <li>Improve platform performance and functionality</li>
+                                    <li>Analyze how you use our platform</li>
+                                    <li>Provide personalized content and recommendations</li>
+                                    <li>Ensure platform security and prevent fraud</li>
+                                    <li>Enable essential platform features</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="primary-txt mb-3">Types of Cookies:</h6>
+                                <ul class="fourth-txt mb-3">
+                                    <li><strong>Essential:</strong> Required for platform functionality</li>
+                                    <li><strong>Performance:</strong> Help us understand platform usage</li>
+                                    <li><strong>Functional:</strong> Remember your preferences</li>
+                                    <li><strong>Analytics:</strong> Provide insights for improvement</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="fourth-bg p-3 rounded">
+                            <h6 class="primary-txt mb-2">
+                                <i class="fas fa-cog me-2"></i>Cookie Control
+                            </h6>
+                            <p class="fourth-txt mb-0">
+                                You can manage cookie preferences through your browser settings. Note that disabling
+                                certain cookies may affect platform functionality and your user experience.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="mb-5">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header secondary-bg text-center">
+                        <h3 class="tertiary-txt mb-0">
+                            <i class="fas fa-headset me-2"></i>Privacy Questions & Contact
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="fourth-txt mb-4">
+                            If you have any questions about this Privacy Policy, want to exercise your privacy rights,
+                            or need assistance with your data, please don't hesitate to contact us:
+                        </p>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <h6 class="primary-txt">
+                                        <i class="fas fa-phone secondary-txt me-2"></i>Phone Support
+                                    </h6>
+                                    <p class="fourth-txt">
+                                        <a href="tel:+919661511696" class="text-decoration-none secondary-txt">+91
+                                            9661511696</a>
+                                    </p>
+                                    <small class="fifth-txt">Available for urgent privacy matters</small>
+                                </div>
+
+                                <div class="mb-3">
+                                    <h6 class="primary-txt">
+                                        <i class="fas fa-envelope secondary-txt me-2"></i>Email Support
+                                    </h6>
+                                    <p class="fourth-txt">
+                                        <a href="mailto:adityatrjara@gmail.com"
+                                            class="text-decoration-none secondary-txt">adityatrjara@gmail.com</a>
+                                    </p>
+                                    <small class="fifth-txt">For detailed privacy inquiries and data requests</small>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <h6 class="primary-txt">
+                                        <i class="fas fa-map-marker-alt secondary-txt me-2"></i>Office Location
+                                    </h6>
+                                    <p class="fourth-txt">
+                                        <a href="https://maps.google.com/?q=Trjara+private+limited,+Happy+lane,+Gandhi+chowk,+Munger,+Bihar,+811201"
+                                            target="_blank" class="text-decoration-none secondary-txt">
+                                            Trjara Private Limited<br>
+                                            Happy Lane, Gandhi Chowk<br>
+                                            Munger, Bihar, 811201
+                                        </a>
+                                    </p>
+                                    <small class="fifth-txt">Visit us for in-person privacy consultations</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-light border-0 mt-3">
+                            <h6 class="primary-txt mb-2">Response Time</h6>
+                            <p class="fourth-txt mb-0">
+                                We aim to respond to all privacy-related inquiries within 48 hours. For data deletion
+                                requests, we will process your request within 30 days, subject to legal and business
+                                requirements.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Policy Updates -->
+            <div class="mb-5">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header secondary-bg text-center">
+                        <h3 class="tertiary-txt mb-0">
+                            <i class="fas fa-sync-alt me-2"></i>Privacy Policy Updates
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="fourth-txt mb-3">
+                            We may update this Privacy Policy from time to time to reflect changes in our practices,
+                            technology, legal requirements, or other factors. When we make significant changes, we will:
+                        </p>
+                        <ul class="fourth-txt mb-3">
+                            <li>Notify you through email or platform notifications</li>
+                            <li>Update the "Last updated" date at the top of this policy</li>
+                            <li>Provide a summary of key changes</li>
+                            <li>Give you time to review changes before they take effect</li>
+                            <li>Obtain your consent for material changes where required</li>
+                        </ul>
+                        <div class="fourth-bg p-3 rounded">
+                            <p class="fourth-txt mb-0">
+                                <strong>Your Continued Use:</strong> By continuing to use TrJaRa after any updates to
+                                this Privacy Policy, you acknowledge that you have read, understood, and agree to the
+                                revised privacy practices.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Back to Top -->
+            <div class="text-center">
+                <a href="#top" class="btn btn-secondary-btn text-decoration-none">
+                    <i class="fas fa-arrow-up me-2"></i>Back to Top
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% include 'sections/footer_contact.html' %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+</script>
+
+{% endblock %}

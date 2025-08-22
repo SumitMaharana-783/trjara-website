@@ -1,0 +1,11 @@
+asgiref==3.8.1
+DateTime==5.5
+Django==5.1.7
+et_xmlfile==2.0.0
+mysqlclient==2.2.7
+openpyxl==3.1.5
+python-decouple==3.8
+pytz==2025.2
+sqlparse==0.5.3
+tzdata==2025.2
+zope.interface==7.2

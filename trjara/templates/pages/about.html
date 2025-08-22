@@ -1,0 +1,568 @@
+{% extends 'base/base.html' %}
+
+{% block title %}TrJaRa || Hyper local e-commerce{% endblock %}
+
+
+{% load static %}
+
+{% block extra_css %}
+<!-- AOS Library -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+<link href="{% static 'css/pages/about.css' %}" rel="stylesheet" />
+{% endblock %}
+
+{% block content %}
+<section class="fourth-bg overflow-hidden">
+
+  <!-- Hero Section -->
+  <section class="about-hero-section d-flex align-items-center" data-aos="fade-in" data-aos-duration="1000"
+    data-aos-delay="100" data-aos-easing="ease-in-out">
+    <div class="container text-center py-5">
+      <p class="text-uppercase secondary-txt h5 fw-semibold mb-2" data-aos="fade-up" data-aos-duration="1200"
+        data-aos-delay="100" data-aos-easing="ease-in-out">About TrJaRa</p>
+      <h1 class="fw-bold text-dark display-3 display-md-4 display-lg-3" data-aos="fade-up" data-aos-duration="1600"
+        data-aos-delay="100" data-aos-easing="ease-in-out">
+        Powering the Future of <br class="d-none d-md-block"> Local Commerce
+      </h1>
+    </div>
+  </section>
+
+  <!-- Welcome and carousel section  -->
+  <section class="about-two-col-section py-3">
+    <div class="container-fluid px-4 px-md-5">
+      <div class="row g-4">
+
+        <!-- Column 1 -->
+        <div class="col-md-6">
+          <div class="about-two-col-box pt-4 px-4 primary-bg fourth-txt rounded-4 h-100 shadow-sm" data-aos="fade-up"
+            data-aos-duration="1000" data-aos-delay="100" data-aos-easing="ease-in-out">
+            <!-- Content for Large Screens (md and up) -->
+            <!-- Welcome Box -->
+            <p class="d-none d-lg-block">
+              Welcome to <strong>TrJaRa</strong> – the all-in-one hyperlocal e-commerce platform connecting users,
+              stores, brands, and delivery partners. We empower local economies by linking customers to the shops and
+              services they trust nearby. Whether you’re shopping from your favorite local store, exploring brands from
+              across cities, or managing deliveries efficiently, TrJaRa brings everything together seamlessly. Our
+              mission is to make shopping convenient, support local businesses, and deliver happiness right to your
+              doorstep—all with just a few taps. <br>
+              <strong>Discover more, shop smarter, and support your community with every purchase.</strong>
+            </p>
+
+            <p class="d-none d-md-block d-lg-none">
+              <strong>TrJaRa</strong> connects users with local shops, brands, and delivery partners. Shop from nearby
+              stores, explore trusted products, and enjoy quick deliveries with ease—all in one platform. <br>
+              Whether you're looking for daily essentials, trending items, or specialty goods from your neighborhood,
+              TrJaRa offers a smooth and secure way to shop locally.
+            </p>
+
+            <p class="d-block d-md-none">
+              Welcome to, <strong>TrJaRa</strong>. It connects users, stores, brands, and delivery partners for easy
+              local shopping and fast delivery.
+            </p>
+
+          </div>
+
+        </div>
+
+        <!-- Column 2 -->
+        <div class="col-md-6 d-flex flex-column">
+          <div class="about-two-col-box p-4 primary-bg rounded-4 shadow-sm flex-grow-1 d-flex flex-column"
+            data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100" data-aos-easing="ease-in-out">
+            <!-- Section Title -->
+            <h4 class="primary-txt mb-2">
+              What Makes <span class="secondary-txt">TrJaRa</span> Unique
+            </h4>
+
+            <!-- Carousel Content -->
+            <div id="aboutFeaturesCarousel"
+              class="carousel slide flex-grow-1 d-flex flex-column justify-content-between position-relative"
+              data-bs-ride="carousel">
+              <div class="carousel-inner mb-4">
+                <!-- Slide 1 -->
+                <!-- Slide 1 Content -->
+                <div class="carousel-item active">
+                  <div class="row align-items-center">
+                    <div class="col-8">
+                      <h6 class="primary-txt">Empowering Local Shops</h6>
+                      <div>
+                        <!-- Large screens -->
+                        <p class="fifth-txt d-none d-lg-block">
+                          Shop App empowers retail shops, brands, and franchises to build their online presence
+                          effortlessly. Manage products, process orders, and reach customers nationwide with a
+                          user-friendly platform designed to grow your business digitally and boost sales.
+                        </p>
+
+                        <!-- Medium screens -->
+                        <p class="fifth-txt d-none d-md-block d-lg-none">
+                          Retailers can easily manage their online stores, products, and orders to reach more customers.
+                        </p>
+
+                        <!-- Small screens -->
+                        <p class="fifth-txt d-block d-md-none">
+                          Easily sell online and manage your shop.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="col-4 text-end">
+                      <img src="{% static 'images/pages/about/shop.png' %}" alt="Empowering"
+                        class="img-fluid w-75 rounded-3">
+                    </div>
+                  </div>
+                </div>
+
+
+                <!-- Slide 2 -->
+                <div class="carousel-item">
+                  <div class="row align-items-center">
+                    <div class="col-8">
+                      <h6 class="primary-txt">Hyperlocal Connectivity</h6>
+                      <div>
+                        <!-- Large screens (lg and up) -->
+                        <p class="fifth-txt d-none d-lg-block">
+                          Our Delivery App connects partners with real-time orders, optimizing routes, enabling live
+                          tracking, and
+                          ensuring efficient, timely deliveries. It helps couriers manage jobs seamlessly and enhances
+                          service quality
+                          for customers and vendors alike.
+                        </p>
+
+                        <!-- Medium screens (md only) -->
+                        <p class="fifth-txt d-none d-md-block d-lg-none">
+                          Delivery partners can accept orders, plan routes, and track progress—making every delivery
+                          smooth and timely.
+                        </p>
+
+                        <!-- Small screens (sm and below) -->
+                        <p class="fifth-txt d-block d-md-none">
+                          Accept orders, plan routes, and deliver on time.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="col-4 text-end">
+                      <img src="{% static 'images/pages/about/delivery.png' %}" alt="Connectivity"
+                        class="img-fluid w-75 rounded-3">
+                    </div>
+                  </div>
+                </div>
+
+
+                <!-- Slide 3 -->
+                <div class="carousel-item">
+                  <div class="row align-items-center">
+                    <div class="col-8">
+                      <h6 class="primary-txt">Scalable Digital Tools</h6>
+                      <div>
+                        <!-- Large screens (lg and up) -->
+                        <p class="fifth-txt d-none d-lg-block">
+                          The User App offers a seamless shopping experience—from browsing products at local stores to
+                          discovering
+                          trending brands across cities. Customers can order effortlessly and enjoy reliable doorstep
+                          delivery with
+                          just a few taps.
+                        </p>
+
+                        <!-- Medium screens (md only) -->
+                        <p class="fifth-txt d-none d-md-block d-lg-none">
+                          Explore products, order online, and get them delivered—quick, easy, and reliable.
+                        </p>
+
+                        <!-- Small screens (sm and below) -->
+                        <p class="fifth-txt d-block d-md-none">
+                          Browse, buy, and get fast delivery.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="col-4 text-end">
+                      <img src="{% static 'images/pages/about/user.png' %}" alt="Scalable"
+                        class="img-fluid w-75 rounded-3">
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Carousel Indicators -->
+              <div class="carousel-indicators mb-2">
+                <button type="button" data-bs-target="#aboutFeaturesCarousel" data-bs-slide-to="0" class="active"
+                  aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#aboutFeaturesCarousel" data-bs-slide-to="1"
+                  aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#aboutFeaturesCarousel" data-bs-slide-to="2"
+                  aria-label="Slide 3"></button>
+              </div>
+
+              <!-- Hidden but working Carousel Controls -->
+              <button class="carousel-control-prev" type="button" data-bs-target="#aboutFeaturesCarousel"
+                data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+                <span class="visually-hidden">Previous</span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#aboutFeaturesCarousel"
+                data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+                <span class="visually-hidden">Next</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Mobile Screenshot and TrJaRa Info. -->
+  <section class="about-two-col-section py-3">
+    <div class="container-fluid px-4 px-md-5">
+      <div class="row g-4">
+
+        <!-- Column 1 -->
+        <div class="col-md-3">
+          <div
+            class="about-two-col-box primary-bg fourth-txt rounded-4 h-100 shadow-sm d-flex flex-column justify-content-between text-center pt-4">
+
+            <!-- Title at top -->
+            <h3 class="mb-2 fw-semibold px-2" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100"
+              data-aos-easing="ease-in-out">
+              <span class="secondary-txt">TrJaRa</span><br>
+              <span class="fourth-txt">Where Local Meets Digital</span>
+            </h3>
+
+            <!-- Image at bottom -->
+            <div class="mt-auto" data-aos="fade-up" data-aos-duration="1400" data-aos-delay="100"
+              data-aos-easing="ease-in-out">
+              <img src="{% static 'images/pages/about/trjara_mobile.png' %}" alt="Trjara App" class="img-fluid"
+                style="max-height: 300px;">
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="col-md-9">
+          <div class="about-two-col-box primary-bg fourth-txt rounded-4 h-100 shadow-sm p-4 d-flex flex-column"
+            data-aos="fade-left" data-aos-duration="1600" data-aos-delay="100" data-aos-easing="ease-in-out">
+
+            <!-- Title aligned right -->
+            <h4 class="mb-4">
+              Discover what makes <span class="secondary-txt">TrJaRa</span> different
+            </h4>
+
+            <!-- Inner two columns -->
+            <div class="row flex-grow-1">
+
+              <!-- Left: Image -->
+              <div class="col-md-6 d-flex align-items-center">
+                <img src="{% static 'images/pages/about/discover_01.png' %}" alt="Feature Image"
+                  class="img-fluid rounded-3 w-100">
+              </div>
+
+              <!-- Right: Text content with bottom-right corner image -->
+              <div class="col-md-6 position-relative d-flex flex-column">
+                <div class="flex-grow-1">
+
+                  <!-- Full content for large screens -->
+                  <p class="d-none d-lg-block">
+                    Trjara is a hyperlocal e-commerce ecosystem that connects users, retailers, brands, and delivery
+                    partners on one powerful platform. With three dedicated apps—User, Shop, and Delivery—we simplify
+                    every step of local commerce. From discovering products to managing sales and ensuring smooth
+                    deliveries, Trjara makes it all faster, smarter, and more accessible.
+                  </p>
+                  <p class="fw-bold d-none d-lg-block">
+                    With Trjara, local shopping becomes smarter, faster, and more connected—giving users the power to
+                    buy from any store, in any city, anytime.
+                  </p>
+
+                  <!-- Reduced content for tablets and small laptops -->
+                  <p class="d-none d-md-block d-lg-none">
+                    TrJaRa connects users, shops, and delivery partners in one local platform. With our dedicated apps,
+                    you can browse, sell, or deliver with ease.
+                  </p>
+                  <p class="fw-bold d-none d-md-block d-lg-none">
+                    Fast, simple, and connected—TrJaRa brings local commerce to your fingertips.
+                  </p>
+
+                  <!-- Same reduced content shown for mobile -->
+                  <p class="d-block d-md-none">
+                    TrJaRa brings users, shops, and deliveries together. Buy or sell locally—all in one app.
+                  </p>
+                  <p class="fw-bold d-block d-md-none">
+                    Local shopping made easy and fast with TrJaRa.
+                  </p>
+
+                </div>
+
+                <!-- Bottom-right image -->
+                <img src="{% static 'images/pages/about/discover_02.png' %}" alt="Decorative"
+                  class="position-absolute bottom-0 end-0" style="width: 100px; height: auto; margin: 0; padding: 0;">
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .mission-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .icon-circle {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(45deg, #ff6b6b, #ffa726);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+    }
+
+    .img-icon {
+      width: 3rem;
+      /* approximate size of fs-1 */
+      height: 3rem;
+      filter: brightness(0) invert(1);
+      /* to make the image white if it's a dark icon */
+    }
+
+    .vision-icon-circle {
+      background: linear-gradient(45deg, #4ecdc4, #44a08d);
+    }
+
+    .content-fade {
+      transition: all 0.3s ease;
+    }
+
+    @media (max-width: 768px) {
+      .icon-circle {
+        width: 60px;
+        height: 60px;
+      }
+    }
+  </style>
+
+  <!-- Mission & Vision Section -->
+  <section class="py-5">
+    <div class="container">
+      <!-- Section Header -->
+      <div class="row ">
+        <div class="col-12 text-center">
+          <h2 class=" fw-bold mb-3">Our Purpose & Future</h2>
+          <p class="lead d-none d-md-block">Transforming local commerce through innovation and community</p>
+        </div>
+      </div>
+
+      <!-- Large Screens: Side by Side Layout -->
+      <div class="row g-4 d-none d-lg-flex">
+        <!-- Mission Card -->
+        <div class="col-lg-6">
+          <div class="mission-card rounded-4 shadow-lg p-4 h-100">
+            <div class="icon-circle">
+              <img src="{% static 'images/pages/about/mission.png' %}" alt="Mission Icon" class="img-icon" />
+            </div>
+            <h3 class="text-center fw-bold mb-4 text-primary">Mission</h3>
+            <p class="text-muted">
+              Trjara’s mission is to bridge the gap between offline stores and online demand by providing users with
+              seamless access to local products from anywhere. We empower small retailers, franchises, and delivery
+              partners through smart digital tools that enhance growth and visibility. By streamlining logistics and
+              integrating commerce into one trusted platform, we create meaningful impact for local shop owners,
+              delivery professionals, and everyday customers. In a world that increasingly demands fast, local, and
+              digital solutions, Trjara stands at the forefront—driving real economic growth and accessibility for
+              communities everywhere.
+            </p>
+
+          </div>
+        </div>
+
+        <!-- Vision Card -->
+        <div class="col-lg-6">
+          <div class="mission-card rounded-4 shadow-lg p-4 h-100">
+            <div class="icon-circle vision-icon-circle">
+              <img src="{% static 'images/pages/about/vision.png' %}" alt="Vision Icon" class="img-icon" />
+            </div>
+            <h3 class="text-center fw-bold mb-4 text-info">Vision</h3>
+            <p class="text-muted">
+              Trjara envisions becoming the most trusted hyperlocal e-commerce ecosystem, where users, sellers, and
+              delivery partners benefit from seamless technology and local-first solutions. By bringing every store
+              online, ensuring efficient deliveries, and enabling cross-city shopping with ease, Trjara is redefining
+              local commerce sustainably and at scale. Guided by the values of trust, innovation, sustainability, and
+              inclusion, Trjara aims to transform the local economy—empowering businesses to thrive, optimizing
+              logistics, and delivering hyper-personalized experiences to consumers everywhere.
+            </p>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Medium Screens: Stacked with Reduced Content -->
+      <div class="row g-4 d-none d-md-flex d-lg-none">
+        <!-- Mission Card -->
+        <div class="col-12">
+          <div class="mission-card rounded-4 shadow-lg p-4">
+            <div class="row align-items-center">
+              <div class="col-md-2 text-center">
+                <div class="icon-circle">
+                  <i class="bi bi-target text-white fs-2"></i>
+                </div>
+              </div>
+              <div class="col-md-10">
+                <h3 class="fw-bold mb-3 text-primary">Mission</h3>
+                <p class="text-muted mb-3">Trjara bridges the gap between offline stores and online demand, empowering
+                  local businesses with digital tools while offering users convenient access to local products.</p>
+                <p class="text-muted">We create impact by connecting local shop owners, delivery partners, and customers
+                  through an integrated platform that supports economic growth in real communities.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vision Card -->
+        <div class="col-12">
+          <div class="mission-card rounded-4 shadow-lg p-4">
+            <div class="row align-items-center">
+              <div class="col-md-2 text-center">
+                <div class="icon-circle vision-icon-circle">
+                  <i class="bi bi-eye text-white fs-2"></i>
+                </div>
+              </div>
+              <div class="col-md-10">
+                <h3 class="fw-bold mb-3 text-info">Vision</h3>
+                <p class="text-muted mb-3">Trjara aims to be the most trusted hyperlocal e-commerce ecosystem, building
+                  a future where every store is online and every delivery is efficient.</p>
+                <p class="text-muted">Guided by trust, innovation, and sustainability, we foresee a transformed local
+                  economy where businesses thrive and consumers enjoy hyper-personalized commerce.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Small Screens: Compact Cards -->
+      <div class="row g-3 d-flex d-md-none">
+        <!-- Mission Card -->
+        <div class="col-12">
+          <div class="mission-card rounded-3 shadow p-3 text-center">
+            <div class="icon-circle">
+              <i class="bi bi-target text-white fs-3"></i>
+            </div>
+            <h4 class="fw-bold mb-3 text-primary">Mission</h4>
+            <p class="text-muted small">Bridging offline stores with online demand through smart digital tools that
+              empower local businesses and connect communities.</p>
+          </div>
+        </div>
+
+        <!-- Vision Card -->
+        <div class="col-12">
+          <div class="mission-card rounded-3 shadow p-3 text-center">
+            <div class="icon-circle vision-icon-circle">
+              <i class="bi bi-eye text-white fs-3"></i>
+            </div>
+            <h4 class="fw-bold mb-3 text-info">Vision</h4>
+            <p class="text-muted small">To be the most trusted hyperlocal e-commerce ecosystem, transforming local
+              commerce through innovation and sustainability.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- App Details  -->
+  <section class="py-5">
+    <div class="container">
+
+      <!-- Section Title & Sub-Paragraph -->
+      <div class="text-center mb-5">
+        <h2 class="fw-bold" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100"
+          data-aos-easing="ease-in-out"> <span class="secondary-txt">One</span> Platform. <span
+            class="secondary-txt">Three</span>
+          Powerful Apps. <span class="secondary-txt">Unlimited</span> Possibilities.</h2>
+        <p class="fourth-txt mx-auto" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="100"
+          data-aos-easing="ease-in-out">
+          Trjara is more than just a shopping app — it's a complete ecosystem designed to connect buyers, sellers, and
+          delivery partners. Whether you're a customer looking for convenience, a business wanting digital reach, or a
+          delivery partner ready to earn, Trjara has something for everyone.
+        </p>
+      </div>
+
+      <!-- Cards Row -->
+      <div class="row g-4">
+
+        <!-- Card 1 -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-duration="1400" data-aos-delay="100"
+          data-aos-easing="ease-in-out">
+          <div class="primary-bg fourth-txt rounded-4 text-center p-4 h-100 shadow-sm hover-card">
+            <img src="{% static 'images/pages/about/HWW_delivery.png' %}" alt="Value 1" class="img-fluid mb-3"
+              style="width: 100px;">
+            <h5 class="fw-bold secondary-txt">Delivery Partner</h5>
+            <h6 class="text-muted mb-3">Fast, Smart, and Reliable Deliveries</h6>
+            <p>
+              Our Delivery App helps delivery partners track, manage, and fulfill orders with precision. From pickup to
+              drop-off, everything is streamlined to ensure smooth, timely deliveries. It’s your gateway to earning and
+              helping local commerce thrive.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-duration="1600" data-aos-delay="200"
+          data-aos-easing="ease-in-out">
+          <div class="primary-bg fourth-txt rounded-4 text-center p-4 h-100 shadow-sm hover-card">
+            <img src="{% static 'images/pages/about/HWW_shop.png' %}" alt="Value 2" class="img-fluid mb-3"
+              style="width: 100px;">
+            <h5 class="fw-bold secondary-txt">Store Owner</h5>
+            <h6 class="text-muted mb-3">Empowering Local Businesses & Brands</h6>
+            <p>
+              Designed for retailers, brands, and franchises, the App brings your store online. Manage inventory,
+              orders, promotions, and connect with new customers—all from your phone. Whether you're a small shop or a
+              big brand, Trjara gives you the digital storefront you need.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-duration="1800" data-aos-delay="300"
+          data-aos-easing="ease-in-out">
+          <div class="primary-bg fourth-txt rounded-4 text-center p-4 h-100 shadow-sm hover-card">
+            <img src="{% static 'images/pages/about/HWW_user.png' %}" alt="Value 3" class="img-fluid mb-3"
+              style="width: 100px;">
+            <h5 class="fw-bold secondary-txt">User/Customers</h5>
+            <h6 class="text-muted mb-3">Shop Anything, Anytime, Anywhere</h6>
+            <p>
+              Browse and buy from local stores, citywide shops, and national brands — all in one app. Whether you're
+              craving a snack, need groceries, or shopping for fashion, Trjara makes it happen. Even if you’re in
+              another city, you can explore and order from any listed store.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  {% include 'sections/footer_contact.html' %}
+
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<!-- You can add page-specific JS here if needed -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 800, // Default duration for animations
+    easing: 'ease-in-out', // Smooth easing
+    once: true, // Animation only plays once
+    mirror: false // Prevents animation from repeating when scrolling up
+  });
+</script>
+{% endblock %}

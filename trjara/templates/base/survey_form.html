@@ -1,0 +1,764 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block title %}TrJaRa || Hyper local e-commerce{% endblock %}
+
+{% block extra_css %}
+<!-- AOS Library -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+<link rel="stylesheet" href="{% static 'css/survey_form.css' %}" />
+
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- survey form html -->
+
+<div class="container-fluid">
+    <div class="form-container">
+        <div class="form-header">
+            <h1><i class="fas fa-store"></i> TrJaRa Sellers Survey / TrJaRa विक्रेता सर्वेक्षण</h1>
+            <p>Help us understand your business needs and challenges / अपनी व्यावसायिक आवश्यकताओं और चुनौतियों को समझने में हमारी सहायता करें</p>
+        </div>
+
+        <div class="progress-bar"></div>
+
+        <div class="form-body">
+            <form action="" target="_self" id="bootstrapForm" method="POST">
+                {% csrf_token %}
+                <!-- Basic Information Section -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-user"></i> Basic Information / बुनियादी जानकारी
+                    </h3>
+
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label for="name" class="form-label">Name / नाम *</label>
+                            <input type="text" name="name" class="form-control" id="name" required>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label for="business_name" class="form-label">Shop / Business Name / दुकान / व्यवसाय का नाम *</label>
+                            <input type="text" name="business_name" class="form-control" id="business_name" required>
+                        </div>
+                    </div>
+
+
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label for="phone" class="form-label">WhatsApp/Phone Number / व्हाट्सऐप/फोन नंबर *</label>
+                            <input type="tel" name="phone" class="form-control" id="phone" minlength="10" maxlength="10" pattern="\d{10}" required>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label for="city" class="form-label">City / शहर *</label>
+                            <input type="text" name="city" class="form-control" id="city" required>
+                        </div>
+                    </div>
+
+
+                    <div class="mb-3">
+                        <label for="state" class="form-label">State & Union Territory / राज्य और केंद्र शासित प्रदेश *</label>
+                        <select name="state" class="form-select" id="state" required>
+                            <option value="">Select your state / अपना राज्य चुनें</option>
+                            <option value="Andhra Pradesh">Andhra Pradesh / आंध्र प्रदेश</option>
+                            <option value="Arunachal Pradesh">Arunachal Pradesh / अरुणाचल प्रदेश</option>
+                            <option value="Assam">Assam / असम</option>
+                            <option value="Bihar">Bihar / बिहार</option>
+                            <option value="Chhattisgarh">Chhattisgarh / छत्तीसगढ़</option>
+                            <option value="Goa">Goa / गोवा</option>
+                            <option value="Gujarat">Gujarat / गुजरात</option>
+                            <option value="Haryana">Haryana / हरियाणा</option>
+                            <option value="Himachal Pradesh">Himachal Pradesh / हिमाचल प्रदेश</option>
+                            <option value="Jharkhand">Jharkhand / झारखंड</option>
+                            <option value="Karnataka">Karnataka / कर्नाटक</option>
+                            <option value="Kerala">Kerala / केरल</option>
+                            <option value="Madhya Pradesh">Madhya Pradesh / मध्य प्रदेश</option>
+                            <option value="Maharashtra">Maharashtra / महाराष्ट्र</option>
+                            <option value="Manipur">Manipur / मणिपुर</option>
+                            <option value="Meghalaya">Meghalaya / मेघालय</option>
+                            <option value="Mizoram">Mizoram / मिजोरम</option>
+                            <option value="Nagaland">Nagaland / नागालैंड</option>
+                            <option value="Odisha">Odisha / ओडिशा</option>
+                            <option value="Punjab">Punjab / पंजाब</option>
+                            <option value="Rajasthan">Rajasthan / राजस्थान</option>
+                            <option value="Sikkim">Sikkim / सिक्किम</option>
+                            <option value="Tamil Nadu">Tamil Nadu / तमिल नाडु</option>
+                            <option value="Telangana">Telangana / तेलंगाना</option>
+                            <option value="Tripura">Tripura / त्रिपुरा</option>
+                            <option value="Uttar Pradesh">Uttar Pradesh / उत्तर प्रदेश</option>
+                            <option value="Uttarakhand">Uttarakhand / उत्तराखंड</option>
+                            <option value="West Bengal">West Bengal / पश्चिम बंगाल</option>
+                            <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands / अंडमान और निकोबार द्वीप समूह</option>
+                            <option value="Chandigarh">Chandigarh / चंडीगढ़</option>
+                            <option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu / दादरा और नगर हवेली और दमन और दीव</option>
+                            <option value="Lakshadweep">Lakshadweep / लक्षद्वीप</option>
+                            <option value="Delhi (National Capital Territory)">Delhi (National Capital Territory) / दिल्ली (राष्ट्रीय राजधानी क्षेत्र)</option>
+                            <option value="Puducherry">Puducherry / पुडुचेरी</option>
+                            <option value="Jammu and Kashmir">Jammu and Kashmir / जम्मू और कश्मीर</option>
+                            <option value="Ladakh">Ladakh / लद्दाख</option>
+                        </select>
+                    </div>
+
+
+                    <div class="mb-3">
+                        <label for="category" class="form-label">Business Category / व्यवसाय श्रेणी *</label>
+                        <select name="category" class="form-select" id="category" required>
+                            <option value="">Select your business category / अपनी व्यवसाय श्रेणी चुनें</option>
+                            <option value="Groceries and General Stores">Groceries and General Stores / किराना और जनरल स्टोर</option>
+                            <option value="Fresh Produce (Fruits and Vegetables)">Fresh Produce (Fruits and Vegetables) / ताजे उत्पाद (फल और सब्जियां)</option>
+                            <option value="Meat, Poultry, and Fish">Meat, Poultry, and Fish / मांस, मुर्गी पालन और मछली</option>
+                            <option value="Dairy Products (Milk, Curd, Cheese, etc.)">Dairy Products (Milk, Curd, Cheese, etc.) / डेयरी उत्पाद (दूध, दही, पनीर, आदि)</option>
+                            <option value="Bakery and Confectionery">Bakery and Confectionery / बेकरी और मिठाई</option>
+                            <option value="Beauty, Bangles and Personal Care Products">Beauty, Bangles and Personal Care Products / सौंदर्य, चूड़ियां और व्यक्तिगत देखभाल उत्पाद</option>
+                            <option value="Clothing and Apparel (Men, Women, Kids)">Clothing and Apparel (Men, Women, Kids) / कपड़े और परिधान (पुरुष, महिला, बच्चे)</option>
+                            <option value="Footwear">Footwear / जूते-चप्पल</option>
+                            <option value="Jewelry and Accessories">Jewelry and Accessories / आभूषण और सहायक उपकरण</option>
+                            <option value="Home Furnishings and Decor">Home Furnishings and Decor / घरेलू साज-सज्जा और सजावट</option>
+                            <option value="Kitchenware and Utensils">Kitchenware and Utensils / रसोई के बर्तन और उपकरण</option>
+                            <option value="Furniture">Furniture / फर्नीचर</option>
+                            <option value="Electronics and Gadgets">Electronics and Gadgets / इलेक्ट्रॉनिक्स और गैजेट्स</option>
+                            <option value="Books and Stationery">Books and Stationery / किताबें और स्टेशनरी</option>
+                            <option value="Hardware and Tools (plumbing, tiles, toilet seats, etc)">Hardware and Tools (plumbing, tiles, toilet seats, etc) / हार्डवेयर और उपकरण (प्लंबिंग, टाइल्स, टॉयलेट सीट, आदि)</option>
+                            <option value="Medicines and Medical Supplies (Pharmacies)">Medicines and Medical Supplies (Pharmacies) / दवाइयां और चिकित्सा आपूर्ति (फार्मेसी)</option>
+                            <option value="Florists (Flowers)">Florists (Flowers) / फूल विक्रेता (फूल)</option>
+                            <option value="Toys and Baby Products">Toys and Baby Products / खिलौने और बच्चों के उत्पाद</option>
+                            <option value="Sports Goods and Fitness Equipment">Sports Goods and Fitness Equipment / खेल सामान और फिटनेस उपकरण</option>
+                            <option value="Handicrafts and Local Artisanal Products">Handicrafts and Local Artisanal Products / हस्तशिल्प और स्थानीय कारीगर उत्पाद</option>
+                            <option value="Mobile Phones and Accessories">Mobile Phones and Accessories / मोबाइल फोन और सहायक उपकरण</option>
+                            <option value="Optical Stores (Glasses and Sunglasses)">Optical Stores (Glasses and Sunglasses) / ऑप्टिकल स्टोर (चश्मे और धूप के चश्मे)</option>
+                            <option value="Pet Supplies">Pet Supplies / पालतू जानवरों की आपूर्ति</option>
+                            <option value="Restaurants and Eateries">Restaurants and Eateries / रेस्तरां और भोजनालय</option>
+                            <option value="Sweet Shop">Sweet Shop / मिठाई की दुकान</option>
+                            <option value="Tailors and Custom Clothing">Tailors and Custom Clothing / दर्जी और कस्टम कपड़े</option>
+                            <option value="Event Management and Catering">Event Management and Catering / इवेंट मैनेजमेंट और कैटरिंग</option>
+                            <option value="Hall and Venue Bookings">Hall and Venue Bookings / हॉल और स्थान बुकिंग</option>
+                            <option value="Coaching Centers and Classes">Coaching Centers and Classes / कोचिंग सेंटर और कक्षाएं</option>
+                            <option value="Paint and Construction Materials">Paint and Construction Materials / पेंट और निर्माण सामग्री</option>
+                            <option value="Gardening Supplies and Plants">Gardening Supplies and Plants / बागवानी आपूर्ति और पौधे</option>
+                            <option value="Gift Shops and Souvenirs">Gift Shops and Souvenirs / उपहार की दुकानें और स्मृति चिन्ह</option>
+                            <option value="Music Instruments and Accessories">Music Instruments and Accessories / संगीत वाद्ययंत्र और सहायक उपकरण</option>
+                            <option value="Antiques and Collectibles">Antiques and Collectibles / प्राचीन वस्तुएं और संग्रहणीय वस्तुएं</option>
+                            <option value="Photography and Printing Services">Photography and Printing Services / फोटोग्राफी और प्रिंटिंग सेवाएं</option>
+                            <option value="Bike and Car Rentals">Bike and Car Rentals / बाइक और कार किराया</option>
+                            <option value="Religious Items and Supplies (Idols, Incense, etc.)">Religious Items and Supplies (Idols, Incense, etc.) / धार्मिक वस्तुएं और आपूर्ति (मूर्तियां, अगरबत्ती, आदि)</option>
+                            <option value="Laundry and Dry Cleaning">Laundry and Dry Cleaning / लॉन्ड्री और ड्राई क्लीनिंग</option>
+                            <option value="Hair and beauty salons">Hair and beauty salons / हेयर और ब्यूटी सैलून</option>
+                            <option value="Watch and Accessories">Watch and Accessories / घड़ी और सहायक उपकरण</option>
+                            <option value="Tattoo and Piercing Parlors">Tattoo and Piercing Parlors / टैटू और पियर्सिंग पार्लर</option>
+                            <option value="Fitness Studios (Yoga, Zumba, Gym)">Fitness Studios (Yoga, Zumba, Gym) / फिटनेस स्टूडियो (योग, जुम्बा, जिम)</option>
+                            <option value="Security and Surveillance Systems and broadband services">Security and Surveillance Systems and broadband services / सुरक्षा और निगरानी प्रणाली और ब्रॉडबैंड सेवाएं</option>
+                            <option value="Packaging and Shipping Supplies">Packaging and Shipping Supplies / पैकेजिंग और शिपिंग आपूर्ति</option>
+                            <option value="Automobile Spare Parts and Accessories">Automobile Spare Parts and Accessories / ऑटोमोबाइल स्पेयर पार्ट्स और सहायक उपकरण</option>
+                            <option value="Mattresses and Bedding">Mattresses and Bedding / गद्दे और बिस्तर</option>
+                            <option value="Curtains, Blinds,carpets and Rugs">Curtains, Blinds,carpets and Rugs / पर्दे, ब्लाइंड्स, कालीन और गलीचे</option>
+                            <option value="Party Supplies and Decorations">Party Supplies and Decorations / पार्टी आपूर्ति और सजावट</option>
+                            <option value="Wedding and Event Planning">Wedding and Event Planning / शादी और इवेंट प्लानिंग</option>
+                            <option value="Pet Grooming and Veterinary Services">Pet Grooming and Veterinary Services / पालतू जानवरों की देखभाल और पशु चिकित्सा सेवाएं</option>
+                            <option value="Aquarium and Fish Supplies">Aquarium and Fish Supplies / एक्वेरियम और मछली आपूर्ति</option>
+                            <option value="Fireworks and Festive Items">Fireworks and Festive Items / आतिशबाजी और त्योहारी वस्तुएं</option>
+                            <option value="Solar Energy Products">Solar Energy Products / सौर ऊर्जा उत्पाद</option>
+                            <option value="Water Purifiers and Filters">Water Purifiers and Filters / जल शोधक और फिल्टर</option>
+                            <option value="Medical Equipment">Medical Equipment / चिकित्सा उपकरण</option>
+                            <option value="Bicycle Sales and Repairs">Bicycle Sales and Repairs / साइकिल बिक्री और मरम्मत</option>
+                            <option value="Car Wash and Detailing Services">Car Wash and Detailing Services / कार वॉश और डिटेलिंग सेवाएं</option>
+                            <option value="Doctor's checkup clinic">Doctor's checkup clinic / डॉक्टर की जांच क्लिनिक</option>
+                            <option value="Other">Other / अन्य</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- Online Presence Section -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-globe"></i> Online Presence & Competition / ऑनलाइन उपस्थिति और प्रतिस्पर्धा
+                    </h3>
+
+                    <div class="mb-4">
+                        <label class="form-label">Do you have your own website to sell online? / क्या आपकी ऑनलाइन बिक्री के लिए अपनी वेबसाइट है? *</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="has_website" value="Yes" id="website_yes"
+                                required>
+                            <label class="form-check-label" for="website_yes">Yes / हां</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="has_website" value="No" id="website_no"
+                                required>
+                            <label class="form-check-label" for="website_no">No / नहीं</label>
+                        </div>
+                    </div>
+
+
+                    <div class="mb-4">
+                        <label class="form-label">Has your sales decreased because of e-commerce platforms like Flipkart and Blinkit? / क्या फ्लिपकार्ट और ब्लिंकिट जैसे ई-कॉमर्स प्लेटफॉर्म के कारण आपकी बिक्री कम हुई है? *</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="sales_affected_by_ecommerce" value="Yes"
+                                id="sales_decrease_yes" required>
+                            <label class="form-check-label" for="sales_decrease_yes">Yes / हां</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="sales_affected_by_ecommerce" value="No"
+                                id="sales_decrease_no" required>
+                            <label class="form-check-label" for="sales_decrease_no">No / नहीं</label>
+                        </div>
+                    </div>
+
+
+                    <div class="mb-4">
+                        <label class="form-label">Is your business affected by deep discounting given by online platforms? / क्या आपका व्यवसाय ऑनलाइन प्लेटफॉर्म द्वारा दी जाने वाली भारी छूट से प्रभावित है? *</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="affected_by_deep_discounting" value="Yes"
+                                id="discount_affect_yes" required>
+                            <label class="form-check-label" for="discount_affect_yes">Yes / हां</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="affected_by_deep_discounting" value="No"
+                                id="discount_affect_no" required>
+                            <label class="form-check-label" for="discount_affect_no">No / नहीं</label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Business Details Section -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-chart-line"></i> Business Details / व्यवसाय विवरण
+                    </h3>
+
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label for="years" class="form-label">Since how many years are you running your business? / आप कितने वर्षों से अपना व्यवसाय चला रहे हैं? *</label>
+                            <input type="text" name="years_in_business" class="form-control" id="years" required>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label for="repeat" class="form-label">Repeat customers? (Percentage %) / दोबारा आने वाले ग्राहक? (प्रतिशत %) *</label>
+                            <input type="number" min="0" max="100" name="repeat_customers_percentage" class="form-control" id="repeat"
+                                required>
+                        </div>
+                    </div>
+
+
+                    <div class="mb-4">
+                        <label class="form-label">What strategies have you tried to counter competition from online platforms? / ऑनलाइन प्लेटफॉर्म से प्रतिस्पर्धा का मुकाबला करने के लिए आपने कौन सी रणनीतियां आजमाई हैं? *</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="entry.1457675607"
+                                value="Selling online via own website, whatsapp, facebook" id="strategy1" required>
+                            <label class="form-check-label" style="display: inline;" for="strategy1">Selling online via own website, WhatsApp, Facebook / अपनी वेबसाइट, व्हाट्सऐप, फेसबुक के माध्यम से ऑनलाइन बिक्री</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="entry.1457675607" value="Delivery"
+                                id="strategy2" required>
+                            <label class="form-check-label" for="strategy2">Delivery / डिलीवरी</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="entry.1457675607"
+                                value="Registered on Amazon and Flipkart" id="strategy3" required>
+                            <label class="form-check-label" style="display: inline;" for="strategy3">Registered on Amazon and Flipkart / अमेज़न और फ्लिपकार्ट पर पंजीकृत</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="entry.1457675607" value="Discounts"
+                                id="strategy4" required>
+                            <label class="form-check-label" for="strategy4">Discounts / छूट</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="entry.1457675607" value="Price match"
+                                id="strategy5" required>
+                            <label class="form-check-label" for="strategy5">Price match / मूल्य मिलान</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="entry.1457675607" value="Advertisement"
+                                id="strategy6" required>
+                            <label class="form-check-label" for="strategy6">Advertisement / विज्ञापन</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="entry.1457675607" value="Nothing"
+                                id="strategy7" required>
+                            <label class="form-check-label" for="strategy7">Nothing / कुछ नहीं</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Do you find it difficult to offer discounts or match the pricing of large e-commerce platforms? / क्या आपको बड़े ई-कॉमर्स प्लेटफॉर्म की छूट या मूल्य निर्धारण से मेल खाना मुश्किल लगता है? *</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="entry.1516491294" value="Yes"
+                                id="pricing_difficult_yes" required>
+                            <label class="form-check-label" for="pricing_difficult_yes">Yes / हां</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="entry.1516491294" value="No"
+                                id="pricing_difficult_no" required>
+                            <label class="form-check-label" for="pricing_difficult_no">No / नहीं</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">How has customer buying behavior changed in your area over the past few years? / पिछले कुछ वर्षों में आपके क्षेत्र में ग्राहकों के खरीदारी व्यवहार में कैसे बदलाव आया है? *</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="entry.293926638" value="Shifted online"
+                                id="behavior1" required>
+                            <label class="form-check-label" for="behavior1">Shifted online / ऑनलाइन शिफ्ट हो गए</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="entry.293926638"
+                                value="Still my loyal customer" id="behavior2" required>
+                            <label class="form-check-label" style="display: inline;" for="behavior2">Still my loyal customer / अभी भी मेरे वफादार ग्राहक हैं</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="entry.293926638"
+                                value="Business is not available online" id="behavior3" required>
+                            <label class="form-check-label" style="display: inline;" for="behavior3">Business is not available online / व्यवसाय ऑनलाइन उपलब्ध नहीं है</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Platform Interest Section -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-handshake"></i> Platform Interest / प्लेटफॉर्म रुचि
+                    </h3>
+
+                    <div class="mb-4">
+                        <label class="form-label">Are you willing to sell online on a platform which enables you to sell locally and also pan India under your shop name and also serve your regular customers with same day delivery? / क्या आप एक ऐसे प्लेटफॉर्म पर ऑनलाइन बेचने को तैयार हैं जो आपको अपनी दुकान के नाम से स्थानीय और पूरे भारत में बेचने की सुविधा देता है और आपके नियमित ग्राहकों को उसी दिन डिलीवरी की सेवा भी देता है? *</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="willing_to_sell_on_platform" value="Yes"
+                                id="platform_yes" required>
+                            <label class="form-check-label" for="platform_yes">Yes / हां</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="willing_to_sell_on_platform" value="No"
+                                id="platform_no" required>
+                            <label class="form-check-label" for="platform_no">No / नहीं</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Would you be willing to offer discounts or promotions through the platform? / क्या आप प्लेटफॉर्म के माध्यम से छूट या प्रमोशन देने को तैयार होंगे? *</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="willing_to_offer_promotions" value="Yes"
+                                id="promotions_yes" required>
+                            <label class="form-check-label" for="promotions_yes">Yes / हां</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="willing_to_offer_promotions" value="No"
+                                id="promotions_no" required>
+                            <label class="form-check-label" for="promotions_no">No / नहीं</label>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Operations Section -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-cogs"></i> Operations & Technology / संचालन और प्रौद्योगिकी
+                    </h3>
+
+                    <div class="mb-4">
+                        <label class="form-label">Do you currently advertise your store and products? / क्या आप वर्तमान में अपनी दुकान और उत्पादों का विज्ञापन करते हैं? *</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="advertises_store" value="Yes"
+                                id="advertise_yes" required>
+                            <label class="form-check-label" for="advertise_yes">Yes / हां</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="advertises_store" value="No"
+                                id="advertise_no" required>
+                            <label class="form-check-label" for="advertise_no">No / नहीं</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Are you currently using any software for inventory or sales management? / क्या आप वर्तमान में इन्वेंटरी या बिक्री प्रबंधन के लिए कोई सॉफ्टवेयर का उपयोग कर रहे हैं? *</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="uses_inventory_software" value="Yes"
+                                id="software_yes" required>
+                            <label class="form-check-label" for="software_yes">Yes / हां</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="uses_inventory_software" value="No"
+                                id="software_no" required>
+                            <label class="form-check-label" for="software_no">No / नहीं</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Rate your relationship with existing customers / मौजूदा ग्राहकों के साथ अपने रिश्ते को रेट करें *</label>
+                        <div class="rating-container">
+                            <div class="rating-item">
+                                <input class="form-check-input" type="radio" name="customer_relationship_rating"
+                                    value="1" id="rating1" required>
+                                <label class="form-check-label" for="rating1">1</label>
+                            </div>
+                            <div class="rating-item">
+                                <input class="form-check-input" type="radio" name="customer_relationship_rating"
+                                    value="2" id="rating2" required>
+                                <label class="form-check-label" for="rating2">2</label>
+                            </div>
+                            <div class="rating-item">
+                                <input class="form-check-input" type="radio" name="customer_relationship_rating"
+                                    value="3" id="rating3" required>
+                                <label class="form-check-label" for="rating3">3</label>
+                            </div>
+                            <div class="rating-item">
+                                <input class="form-check-input" type="radio" name="customer_relationship_rating"
+                                    value="4" id="rating4" required>
+                                <label class="form-check-label" for="rating4">4</label>
+                            </div>
+                            <div class="rating-item">
+                                <input class="form-check-input" type="radio" name="customer_relationship_rating"
+                                    value="5" id="rating5" required>
+                                <label class="form-check-label" for="rating5">5</label>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-2">
+                            <small class="text-muted">Poor / खराब</small>
+                            <small class="text-muted">Excellent / उत्कृष्ट</small>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Have you noticed any changes in customer loyalty due to the availability of online options? / क्या आपने ऑनलाइन विकल्पों की उपलब्धता के कारण ग्राहक वफादारी में कोई बदलाव देखा है? *</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="noticed_loyalty_change" value="Yes"
+                                id="loyalty_yes" required>
+                            <label class="form-check-label" for="loyalty_yes">Yes / हां</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="noticed_loyalty_change" value="No"
+                                id="loyalty_no" required>
+                            <label class="form-check-label" for="loyalty_no">No / नहीं</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">You currently accept payments through? / आप वर्तमान में किस माध्यम से भुगतान स्वीकार करते हैं? *</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="payment_methods" value="Cash"
+                                id="payment1" required>
+                            <label class="form-check-label" for="payment1">Cash / नकद</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="payment_methods" value="Cash / UPI"
+                                id="payment2" required>
+                            <label class="form-check-label" for="payment2">Cash / UPI / नकद / यूपीआई</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="payment_methods"
+                                value="Debit / Credit card" id="payment3" required>
+                            <label class="form-check-label" for="payment3">Debit / Credit card / डेबिट / क्रेडिट कार्ड</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="payment_methods" value="All"
+                                id="payment4" required>
+                            <label class="form-check-label" for="payment4">All / सभी</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">How often do you update your stock per year? / आप साल में कितनी बार अपना स्टॉक अपडेट करते हैं? *</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="stock_update_frequency" value="1 month"
+                                id="stock1" required>
+                            <label class="form-check-label" for="stock1">1 month / 1 महीना</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="stock_update_frequency" value="2 months"
+                                id="stock2" required>
+                            <label class="form-check-label" for="stock2">2 months / 2 महीने</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="stock_update_frequency" value="3 months"
+                                id="stock3" required>
+                            <label class="form-check-label" for="stock3">3 months / 3 महीने</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="stock_update_frequency" value="4 months"
+                                id="stock4" required>
+                            <label class="form-check-label" for="stock4">4 months / 4 महीने</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="stock_update_frequency" value="6 months"
+                                id="stock5" required>
+                            <label class="form-check-label" for="stock5">6 months / 6 महीने</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="stock_update_frequency" value="12 months"
+                                id="stock6" required>
+                            <label class="form-check-label" for="stock6">12 months / 12 महीने</label>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Competitive Advantage Section -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-trophy"></i> Competitive Advantage / प्रतिस्पर्धी लाभ
+                    </h3>
+
+                    <div class="mb-4">
+                        <label class="form-label">What do you think sets you apart from your competitors? / आपको क्या लगता है कि आपको अपने प्रतिस्पर्धियों से अलग क्या बनाता है? *</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="competitive_advantage" value="Low price"
+                                id="advantage1" required>
+                            <label class="form-check-label" for="advantage1">Low price / कम कीमत</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="competitive_advantage"
+                                value="Special product" id="advantage2" required>
+                            <label class="form-check-label" for="advantage2">Special product / विशेष उत्पाद</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="competitive_advantage" value="Quality"
+                                id="advantage3" required>
+                            <label class="form-check-label" for="advantage3">Quality / गुणवत्ता</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="competitive_advantage" value="Goodwill"
+                                id="advantage4" required>
+                            <label class="form-check-label" for="advantage4">Goodwill / सद्भावना</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="competitive_advantage" value="Experience"
+                                id="advantage5" required>
+                            <label class="form-check-label" for="advantage5">Experience / अनुभव</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Do you offer any unique products or services that are hard to find elsewhere? / क्या आप कोई अनोखे उत्पाद या सेवाएं प्रदान करते हैं जो कहीं और मिलना मुश्किल है? *</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="unique_products" value="Yes"
+                                id="unique_yes" required>
+                            <label class="form-check-label" for="unique_yes">Yes / हां</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="unique_products" value="No"
+                                id="unique_no" required>
+                            <label class="form-check-label" for="unique_no">No / नहीं</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Are you currently registered on any online marketplaces? / क्या आप वर्तमान में किसी ऑनलाइन मार्केटप्लेस पर पंजीकृत हैं? *</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="registered_marketplaces" value="Yes"
+                                id="marketplace_yes" required>
+                            <label class="form-check-label" for="marketplace_yes">Yes / हां</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="registered_marketplaces" value="No"
+                                id="marketplace_no" required>
+                            <label class="form-check-label" for="marketplace_no">No / नहीं</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Do you often have to offer discounts or promotions to retain customers? / क्या आपको ग्राहकों को बनाए रखने के लिए अक्सर छूट या प्रमोशन देना पड़ता है? *</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="discounts_to_retain" value="Yes"
+                                id="retain_yes" required>
+                            <label class="form-check-label" for="retain_yes">Yes / हां</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="discounts_to_retain" value="No"
+                                id="retain_no" required>
+                            <label class="form-check-label" for="retain_no">No / नहीं</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">What is your projected condition of your store if you do not go online? / यदि आप ऑनलाइन नहीं जाते हैं तो आपकी दुकान की अनुमानित स्थिति क्या है? *</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="store_projection"
+                                value="Sales will remain same or increase" id="projection1" required>
+                            <label class="form-check-label" style="display: inline;" for="projection1">Sales will remain same or increase / बिक्री समान रहेगी या बढ़ेगी</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="store_projection"
+                                value="Will lead to closure of business" id="projection2" required>
+                            <label class="form-check-label" style="display: inline;" for="projection2">Will lead to closure of business / व्यवसाय बंद होने का कारण बनेगा</label>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Financial & Legal Section -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-calculator"></i> Financial & Legal Information / वित्तीय और कानूनी जानकारी
+                    </h3>
+
+                    <div class="mb-3">
+                        <label for="profit" class="form-label">Profit margin? (Percentage %) / लाभ मार्जिन? (प्रतिशत %) *</label>
+                        <input type="number" min="0" max="100" name="profit_margin" class="form-control" id="profit" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Do you have GST number? / क्या आपके पास जीएसटी नंबर है? *</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="has_gst" value="Yes" id="gst_yes"
+                                required>
+                            <label class="form-check-label" for="gst_yes">Yes / हां</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="has_gst" value="No" id="gst_no" required>
+                            <label class="form-check-label" for="gst_no">No / नहीं</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Are you currently charging GST from your customers? / क्या आप वर्तमान में अपने ग्राहकों से जीएसटी वसूल रहे हैं? *</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="charging_gst" value="Yes"
+                                id="gst_charge_yes" required>
+                            <label class="form-check-label" for="gst_charge_yes">Yes / हां</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="charging_gst" value="No"
+                                id="gst_charge_no" required>
+                            <label class="form-check-label" for="gst_charge_no">No / नहीं</label>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Hidden Fields -->
+                <!-- <input type="hidden" name="fvv" value="1">
+                <input type="hidden" name="fbzx" value="-5885596006060471950">
+                <input type="hidden" name="pageHistory" value="0"> -->
+
+                <!-- Submit Button -->
+                <div class="text-center">
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane me-2"></i>
+                        Submit Survey
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<!-- Bootstrap success modal -->
+<div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="successModalLabel">Submission Successful</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        Thank you! Your survey has been submitted successfully.
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Error Modal -->
+<div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="errorModalLabel">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i>Error
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p id="errorModalMessage">An error occurred. Please try again.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- form end -->
+
+{% endblock %}
+
+{% block extra_js %}
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById('bootstrapForm');
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const formData = new FormData(form);
+
+        fetch("{% url 'submit_survey' %}", {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': formData.get('csrfmiddlewaretoken'),
+            },
+            body: formData,
+        })
+        .then(response => {
+            if (!response.ok) throw response;
+            return response.json();
+        })
+        .then(data => {
+            if (data.success) {
+                form.reset();
+                const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+                successModal.show();
+            }
+        })
+        .catch(async (error) => {
+            let errMsg = 'An error occurred. Please check your input.';
+            try {
+                if (error.json) {
+                    const errData = await error.json();
+                    if (errData.errors) {
+                        errMsg = Object.values(errData.errors).join("<br>");
+                    }
+                }
+            } catch (err) {
+                // fallback error message
+            }
+
+            // Set error message in modal
+            document.getElementById("errorModalMessage").innerHTML = errMsg;
+            const errorModal = new bootstrap.Modal(document.getElementById("errorModal"));
+            errorModal.show();
+        });
+    });
+});
+
+</script>
+
+<!-- You can add page-specific JS here if needed -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+    AOS.init({
+        duration: 800, // Default duration for animations
+        easing: "ease-in-out", // Smooth easing
+        once: true, // Animation only plays once
+        mirror: false, // Prevents animation from repeating when scrolling up
+    });
+</script>
+<script>
+  const successModal = document.getElementById('successModal');
+
+  if (successModal) {
+    successModal.addEventListener('hidden.bs.modal', function () {
+      window.location.href = '/';
+    });
+  }
+</script>
+
+
+<script src="{% static 'js/survey_form.js' %}"></script>
+{% endblock %}
